@@ -1,0 +1,565 @@
+
+<!-- RTL/AR applied immediately before any render -->
+<script>
+(function(){
+  var s=null;try{s=localStorage.getItem('wl');}catch(e){}
+  var lng=s||'ar';
+  var html=document.documentElement;
+  html.dir=lng==='ar'?'rtl':'ltr';
+  if(lng==='ar')html.classList.add('ar-mode');
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bl:#2B5BA8;--rd:#E8431A;--bg:#F7F5F0;--dk:#0F1523;--wh:#fff;--gr:#6B7280;--lg:#E8E5DF;--sh:0 4px 24px rgba(43,91,168,.11)}
+
+/* Apply Arabic font immediately if ar-mode on html */
+html.ar-mode body,html.ar-mode body *{font-family:'Cairo',sans-serif!important}
+
+body{background:var(--bg);color:var(--dk);font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}
+body.ar{direction:rtl;font-family:'Cairo',sans-serif}
+
+.dn{display:none!important}.pg{display:none}.pg.on{display:block}
+nav{background:rgba(255,255,255,.97);border-bottom:1px solid rgba(43,91,168,.09);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(43,91,168,.05)}
+.logo{font-size:1.4rem;font-weight:900;cursor:pointer;color:var(--bl);white-space:nowrap;flex-shrink:0}.logo span{color:var(--rd)}
+.nl{display:flex;gap:4px;list-style:none}
+.nl a{color:var(--dk);font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;padding:6px 10px;border-radius:8px;transition:all .2s;white-space:nowrap}
+.nl a:hover,.nl a.on{background:var(--bl);color:#fff}
+.nr{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 16px;border-radius:9px;font-size:.8rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-family:inherit;white-space:nowrap}
+.bp{background:var(--bl);color:#fff}.bp:hover{background:#1e4a8f;transform:translateY(-1px)}
+.brd{background:var(--rd);color:#fff}.brd:hover{background:#c9370f;transform:translateY(-1px)}
+.bs{background:transparent;color:var(--bl);border:2px solid var(--bl)}.bs:hover{background:var(--bl);color:#fff}
+.bgh{background:var(--bg);border:1.5px solid var(--lg);color:var(--dk)}.bgh:hover{border-color:var(--bl);color:var(--bl)}
+.lt{background:var(--dk);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;flex-shrink:0}
+.hbg span{display:block;width:22px;height:2px;background:var(--dk);border-radius:2px}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--wh);border-bottom:1px solid var(--lg);padding:12px 16px;z-index:199;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.mob-menu.open{display:flex}
+.mob-menu a{color:var(--dk);font-size:.85rem;font-weight:700;cursor:pointer;text-decoration:none;padding:10px 14px;border-radius:8px;transition:all .2s}
+.mob-menu a:hover,.mob-menu a.on{background:var(--bl);color:#fff}
+.mob-nr{display:flex;gap:6px;padding:8px 14px 4px;border-top:1px solid var(--lg);margin-top:4px;flex-wrap:wrap}
+.sec{padding:64px 24px}.ctn{max-width:1100px;margin:0 auto}
+.bdg{display:inline-block;padding:4px 14px;border-radius:50px;font-size:.73rem;font-weight:800;background:rgba(43,91,168,.1);color:var(--bl);margin-bottom:10px}
+h2.st{font-size:clamp(1.6rem,4vw,2rem);font-weight:900;margin-bottom:8px;line-height:1.2}
+p.ss{color:var(--gr);margin-bottom:32px;line-height:1.7;font-size:.93rem;max-width:500px}
+.hero{background:linear-gradient(145deg,#0F1523,#1a2a4a);padding:80px 24px 60px;min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 70% 40%,rgba(43,91,168,.22),transparent),radial-gradient(ellipse 35% 45% at 15% 80%,rgba(232,67,26,.13),transparent)}
+.hrc{position:relative;z-index:1;max-width:640px;width:100%}
+.hlabel{display:inline-block;padding:5px 16px;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);color:rgba(255,255,255,.7);font-size:.77rem;font-weight:700;margin-bottom:20px}
+.ht{font-size:clamp(1.8rem,5vw,3.7rem);font-weight:900;line-height:1.1;margin-bottom:16px;color:#fff}.ht span{color:var(--rd)}
+.hd{color:rgba(255,255,255,.58);font-size:clamp(.85rem,2.5vw,.97rem);margin-bottom:28px;line-height:1.75;max-width:490px}
+.hbs{display:flex;gap:10px;flex-wrap:wrap}
+.hs{display:flex;gap:28px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.sn{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:900;color:#fff}.sl{font-size:.76rem;color:rgba(255,255,255,.42);font-weight:600;margin-top:2px}
+.sline{width:26px;height:3px;border-radius:2px;margin-bottom:7px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc2{background:var(--wh);border-radius:14px;padding:28px;border:1px solid rgba(43,91,168,.07);transition:all .22s;position:relative;overflow:hidden}
+.sc2::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bl),var(--rd));opacity:0;transition:opacity .22s}
+.sc2:hover{transform:translateY(-4px);box-shadow:var(--sh)}.sc2:hover::after{opacity:1}
+.sc2 h3{font-size:1.05rem;font-weight:800;margin-bottom:7px}.sc2 p{color:var(--gr);font-size:.86rem;line-height:1.6;margin-bottom:18px}
+.jny{background:linear-gradient(135deg,#0F1523,#1a2640);padding:72px 24px;position:relative;overflow:hidden}
+.jny::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 65% at 80% 50%,rgba(43,91,168,.16),transparent)}
+.jf{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:14px}
+.jf::before{content:'';position:absolute;top:34px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,rgba(43,91,168,.45),rgba(232,67,26,.45),transparent);z-index:0}
+.js{text-align:center;padding:0 6px;position:relative;z-index:1}
+.jn{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1rem;font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.09)}
+.jn1{background:linear-gradient(135deg,#2B5BA8,#1e4a8f)}.jn2{background:linear-gradient(135deg,#3a6bc0,#2B5BA8)}
+.jn3{background:linear-gradient(135deg,#E8431A,#c9370f)}.jn4{background:linear-gradient(135deg,#2B5BA8,#E8431A)}.jn5{background:linear-gradient(135deg,#E8431A,#ff6b3d)}
+.jt{font-size:.82rem;font-weight:800;color:#fff;margin-bottom:4px}.jd{font-size:.7rem;color:rgba(255,255,255,.42);line-height:1.5}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.pc{background:var(--wh);border-radius:14px;padding:28px;border:1px solid rgba(43,91,168,.09);text-align:center;position:relative;overflow:hidden;transition:all .22s}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.pc.ft{background:linear-gradient(145deg,#0F1523,#1a2a4a);border-color:var(--bl)}
+.pp{font-size:2.8rem;font-weight:900;color:var(--bl);line-height:1}.pc.ft .pp{color:var(--rd)}
+.pp span{font-size:1.1rem}.pt{font-size:.92rem;font-weight:800;margin:8px 0 5px}
+.pc.ft .pt{color:#fff}.pd{font-size:.8rem;color:var(--gr);line-height:1.6}.pc.ft .pd{color:rgba(255,255,255,.52)}
+.pbar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.cf{background:var(--wh);border-radius:18px;padding:36px;box-shadow:var(--sh);max-width:620px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--wh);border-radius:12px;padding:20px;border:1px solid rgba(43,91,168,.06);transition:all .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--rd));display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff;font-weight:900;margin-bottom:11px}
+.asq{border-radius:11px;font-size:.78rem}
+.cn{font-size:.95rem;font-weight:800;margin-bottom:3px}
+.cc{font-size:.71rem;font-weight:700;color:var(--bl);background:rgba(43,91,168,.09);padding:2px 9px;border-radius:50px;display:inline-block;margin-bottom:6px}
+.cd{font-size:.8rem;color:var(--gr);line-height:1.5;margin-bottom:11px}
+.pls{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:11px}
+.pl{font-size:.68rem;padding:2px 8px;border-radius:50px;background:var(--bg);border:1px solid var(--lg);font-weight:600}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.evurl{font-size:.7rem;color:var(--bl);font-weight:600;margin-bottom:7px;opacity:.85}
+.fb2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.fb2 button{padding:6px 12px;border-radius:7px;border:1.5px solid var(--lg);background:var(--wh);font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--dk);transition:all .2s}
+.fb2 button:hover,.fb2 button.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.ph{background:linear-gradient(145deg,#0F1523,#1a2a4a);color:#fff;padding:64px 24px 48px;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:44px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.ph h1{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:900;margin-bottom:8px}.ph p{color:rgba(255,255,255,.52);font-size:.92rem;max-width:460px}
+.fql{display:flex;flex-direction:column;gap:7px;max-width:740px}
+.fi{background:var(--wh);border-radius:11px;overflow:hidden;border:1px solid rgba(43,91,168,.07)}
+.fq{padding:14px 20px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.86rem;transition:background .15s}
+.fq:hover{background:rgba(43,91,168,.04)}
+.fa{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .22s;color:var(--gr);font-size:.83rem;line-height:1.7}
+.fi.op .fa{max-height:180px;padding:0 20px 14px}
+.arw{transition:transform .3s;color:var(--gr);font-size:.82rem}.fi.op .arw{transform:rotate(180deg)}
+.mb{position:fixed;inset:0;background:rgba(10,15,30,.58);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .22s;overflow-y:auto;backdrop-filter:blur(4px)}
+.mb.op{opacity:1;pointer-events:all}
+.modal{background:var(--wh);border-radius:18px;padding:28px;max-width:490px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(14px);transition:transform .25s;margin:auto}
+.mb.op .modal{transform:translateY(0)}
+.mcl{position:absolute;top:12px;right:12px;background:var(--bg);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+body.ar .mcl{right:auto;left:12px}
+.mh{font-size:1.2rem;font-weight:900;margin-bottom:16px;color:var(--dk)}
+.mts{display:flex;gap:6px;margin-bottom:18px}
+.mt{flex:1;padding:8px;border-radius:9px;border:1.5px solid var(--lg);background:var(--wh);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;text-align:center}
+.mt.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--dk)}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;border:1.5px solid var(--lg);border-radius:9px;font-size:.86rem;font-family:inherit;color:var(--dk);background:var(--bg);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--bl);background:#fff}
+.fg textarea{resize:vertical;min-height:66px}
+.fnote{font-size:.76rem;color:var(--gr);background:rgba(43,91,168,.06);padding:8px 12px;border-radius:7px;margin-bottom:12px;border-left:3px solid var(--bl)}
+body.ar .fnote{border-left:none;border-right:3px solid var(--bl)}
+.ats{display:flex;border-bottom:2px solid var(--lg);margin-bottom:18px}
+.at{flex:1;padding:9px;border:none;background:none;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--gr);border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;transition:all .2s}
+.at.on{color:var(--bl);border-bottom-color:var(--bl)}
+.rb{background:var(--wh);border-radius:14px;padding:0;border:1px solid rgba(43,91,168,.11);margin-bottom:36px;overflow:hidden}
+.rh{padding:20px 26px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .18s;gap:12px}
+.rh:hover{background:rgba(43,91,168,.03)}
+.rh h3{font-size:.97rem;font-weight:800}.rh p{font-size:.8rem;color:var(--gr);margin-top:2px}
+.rtg{width:34px;height:34px;border-radius:50%;background:var(--bl);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.88rem;flex-shrink:0}
+.rbd{display:none;padding:0 26px 26px}.rbd.open{display:block}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tier{padding:3px 12px;border-radius:50px;font-size:.74rem;font-weight:800;color:#fff}
+.tier.platinum{background:linear-gradient(135deg,#8B9BB4,#5A6A82)}.tier.gold{background:linear-gradient(135deg,#D4A017,#B8860B)}
+.tier.silver{background:linear-gradient(135deg,#A8A9AD,#808080)}.tier.bronze{background:linear-gradient(135deg,#CD7F32,#A0522D)}
+.spc{margin-bottom:32px}.spch{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.acn{color:var(--gr);font-size:.8rem;font-weight:600}
+.abi{background:linear-gradient(145deg,#0F1523,#1a2a4a);color:#fff;border-radius:18px;padding:36px;margin-bottom:30px;position:relative;overflow:hidden}
+.abi::before{content:'';position:absolute;top:-55px;right:-55px;width:200px;height:200px;border-radius:50%;background:rgba(232,67,26,.07)}
+.abi h2{font-size:clamp(1.2rem,4vw,1.5rem);font-weight:900;margin-bottom:12px}
+.abi p{color:rgba(255,255,255,.62);line-height:1.8;font-size:.9rem}
+.vmg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.vmc{border-radius:14px;padding:24px;border:1px solid rgba(43,91,168,.09)}
+.vmc.vis{background:rgba(43,91,168,.04)}.vmc.mis{background:rgba(232,67,26,.04)}
+.vmc h3{font-size:.95rem;font-weight:900;margin-bottom:8px}.vmc p{color:var(--gr);line-height:1.7;font-size:.87rem}
+.vag{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.va{background:var(--wh);border-radius:12px;padding:20px 16px;text-align:center;border:1px solid rgba(43,91,168,.07);transition:all .2s}
+.va:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.van{font-size:.87rem;font-weight:800;margin-top:4px}
+.vab{height:3px;border-radius:2px;margin-top:10px}
+footer{background:var(--dk);color:#fff;padding:52px 24px 26px}
+.ftg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:32px}
+.ftb p{color:rgba(255,255,255,.42);font-size:.84rem;margin-top:12px;line-height:1.7}
+.ftc h4{font-size:.73rem;font-weight:800;margin-bottom:12px;opacity:.32;text-transform:uppercase;letter-spacing:.8px}
+.ftc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ftc ul li span{color:rgba(255,255,255,.58);font-size:.84rem;cursor:pointer;transition:color .2s}.ftc ul li span:hover{color:#fff}
+.ftbot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ftbot p{color:rgba(255,255,255,.28);font-size:.78rem}
+.prfh{display:flex;gap:18px;margin-bottom:22px;align-items:flex-start;flex-wrap:wrap}
+.prflg{width:64px;height:64px;border-radius:13px;background:linear-gradient(135deg,var(--bl),var(--rd));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;font-weight:900;flex-shrink:0}
+.prfi h2{font-size:1.35rem;font-weight:900;margin-bottom:5px}.prfi p{color:var(--gr);font-size:.83rem}
+.prfs{margin-bottom:20px}.prfs h3{font-size:.88rem;font-weight:800;color:var(--bl);margin-bottom:6px}
+.prfs p{color:var(--gr);line-height:1.62;font-size:.86rem}
+.tl{display:flex;flex-wrap:wrap;gap:5px}
+.htg2{display:inline-block;padding:2px 10px;border-radius:50px;font-size:.71rem;font-weight:700;background:rgba(43,91,168,.09);color:var(--bl)}
+.bbtn{display:inline-flex;align-items:center;gap:4px;color:var(--bl);font-weight:700;font-size:.83rem;cursor:pointer;margin-bottom:18px;padding:6px 14px;border-radius:50px;background:rgba(43,91,168,.08);border:none;font-family:inherit}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--dk);color:#fff;padding:11px 18px;border-radius:11px;font-size:.84rem;font-weight:600;z-index:9999;transform:translateY(56px);opacity:0;transition:all .3s;border-left:4px solid #10B981;box-shadow:0 8px 22px rgba(0,0,0,.18);max-width:calc(100vw - 40px)}
+body.ar .toast{right:auto;left:20px;border-left:none;border-right:4px solid #10B981}
+.toast.show{transform:translateY(0);opacity:1}.toast.err{border-left-color:#EF4444}
+body.ar .toast.err{border-right-color:#EF4444}
+.divl{height:1px;background:linear-gradient(90deg,transparent,rgba(43,91,168,.13),transparent);margin:44px 0}
+@media(max-width:900px){nav .nl{display:none}nav .nr .btn{display:none}.hbg{display:flex}.sg{grid-template-columns:1fr 1fr}.pg3{grid-template-columns:1fr 1fr}.ftg{grid-template-columns:1fr 1fr}.vag{grid-template-columns:repeat(2,1fr)}.jf{grid-template-columns:repeat(3,1fr)}.jf::before{display:none}.rg{grid-template-columns:1fr}.vmg{grid-template-columns:1fr}.hero{min-height:auto;padding:80px 20px 60px}}
+@media(max-width:600px){nav{padding:0 16px;height:60px}.logo{font-size:1.2rem}.sec{padding:48px 16px}.hero{padding:72px 16px 48px}.sg,.pg3,.vag,.ftg{grid-template-columns:1fr}.jf{grid-template-columns:1fr 1fr}.hs{gap:20px}.ph{padding:52px 16px 40px}.cf{padding:24px 16px}.abi{padding:24px 16px}.rh{padding:16px 18px}.rbd{padding:0 18px 18px}.modal{padding:20px 16px}.fq{padding:12px 16px;font-size:.82rem}footer{padding:40px 16px 20px}.ftbot{flex-direction:column;gap:6px}.g4{grid-template-columns:1fr}.hbs{flex-direction:column}.hbs .btn{width:100%;justify-content:center}.sn{font-size:1.5rem}h2.st{font-size:1.5rem}.prfh{flex-direction:column}.vmg{grid-template-columns:1fr}}
+</style>
+
+<div id="toast" class="toast"></div>
+<nav>
+  <div class="logo" onclick="gp('home');cMob()">وَصـل <span>·</span> <span style="color:var(--dk);font-size:.85rem">Wasl</span></div>
+  <ul class="nl">
+    <li><a id="n0" class="on" onclick="gp('home')">الرئيسية</a></li>
+    <li><a id="n1" onclick="gp('inf')">المؤثرون</a></li>
+    <li><a id="n2" onclick="gp('sp')">الرعاة</a></li>
+    <li><a id="n3" onclick="gp('ev')">الفعاليات</a></li>
+    <li><a id="n4" onclick="gp('abt')">من نحن</a></li>
+  </ul>
+  <div class="nr">
+    <button class="btn bs" style="padding:6px 14px" onclick="oM('auth','login')" id="bl">تسجيل الدخول</button>
+    <button class="btn bp" style="padding:6px 14px" onclick="oM('auth','signup')" id="bs2">إنشاء حساب</button>
+    <button class="lt" onclick="tL()" id="ltb">EN</button>
+    <button class="hbg" onclick="tMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a id="mn0" class="on" onclick="gp('home');cMob()">الرئيسية</a>
+  <a id="mn1" onclick="gp('inf');cMob()">المؤثرون</a>
+  <a id="mn2" onclick="gp('sp');cMob()">الرعاة</a>
+  <a id="mn3" onclick="gp('ev');cMob()">الفعاليات</a>
+  <a id="mn4" onclick="gp('abt');cMob()">من نحن</a>
+  <div class="mob-nr">
+    <button class="btn bs" style="padding:7px 14px;font-size:.78rem" onclick="oM('auth','login');cMob()" id="mbl">تسجيل الدخول</button>
+    <button class="btn bp" style="padding:7px 14px;font-size:.78rem" onclick="oM('auth','signup');cMob()" id="mbs2">إنشاء حساب</button>
+    <button class="lt" onclick="tL();cMob()" id="mltb">EN</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="pg on" id="pg-home">
+  <div class="hero"><div class="ctn"><div class="hrc">
+    <div class="hlabel" id="htg-t">منصتك لشركاء الفعاليات</div>
+    <h1 class="ht" id="htt">وَصـل … يجمع صُنَّاع <span>الحدث</span></h1>
+    <p class="hd" id="hd">منصة تجمع شركاء الفعاليات في مكان واحد، لتجربة تخطيط أسهل وأكثر احترافية.</p>
+    <div class="hbs">
+      <button class="btn brd" onclick="oM('auth','signup')" id="hst">ابدأ مجاناً</button>
+      <button class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)" onclick="gSvc()" id="hex">استكشف الخدمات</button>
+    </div>
+    <div class="hs">
+      <div><div class="sline" style="background:var(--rd)"></div><div class="sn">73+</div><div class="sl" id="s1">مؤثر</div></div>
+      <div><div class="sline" style="background:var(--bl)"></div><div class="sn">30+</div><div class="sl" id="s2">راعٍ</div></div>
+      <div><div class="sline" style="background:rgba(255,255,255,.3)"></div><div class="sn">10+</div><div class="sl" id="s3">شركة فعاليات</div></div>
+    </div>
+  </div></div></div>
+
+  <div class="sec" style="background:#fff" id="svc-sec"><div class="ctn">
+    <div class="bdg" id="svtg">خدماتنا</div>
+    <h2 class="st" id="svt">كل ما تحتاجه في مكان واحد</h2>
+    <p class="ss" id="svs">من الرعاة إلى المؤثرين ومنظمي الفعاليات — تواصل مع الشركاء المناسبين بسهولة.</p>
+    <div class="sg">
+      <div class="sc2"><h3 id="sv1">الرعاة</h3><p id="sv1d">تواصل مع كبرى العلامات التجارية المستعدة لرعاية فعاليتك وتوسيع وصولك.</p><button class="btn bp" style="font-size:.78rem;padding:7px 16px" onclick="gp('sp')" id="sv1b">اعرف المزيد</button></div>
+      <div class="sc2"><h3 id="sv2">إدارة الفعاليات</h3><p id="sv2d">اعثر على شركات احترافية لتخطيط وتنفيذ فعاليتك بشكل مثالي.</p><button class="btn brd" style="font-size:.78rem;padding:7px 16px" onclick="gp('ev')" id="sv2b">اعرف المزيد</button></div>
+      <div class="sc2"><h3 id="sv3">المؤثرون</h3><p id="sv3d">اكتشف وتعاون مع أبرز المؤثرين في المملكة للترويج لعلامتك التجارية.</p><button class="btn bp" style="font-size:.78rem;padding:7px 16px" onclick="gp('inf')" id="sv3b">اعرف المزيد</button></div>
+    </div>
+  </div></div>
+
+  <div class="jny"><div class="ctn">
+    <div class="bdg" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1)" id="prtg-t">كيف يعمل</div>
+    <h2 class="st" style="color:#fff;margin-top:4px" id="prt">رحلتك نحو فعالية ناجحة</h2>
+    <p class="ss" style="color:rgba(255,255,255,.42)" id="prs">خطوات بسيطة للتواصل مع الشركاء المناسبين.</p>
+    <div class="jf">
+      <div class="js"><div class="jn jn1">1</div><div class="jt" id="p1t">إنشاء حساب</div><div class="jd" id="p1d">سجّل وأنشئ ملفك في دقائق</div></div>
+      <div class="js"><div class="jn jn2">2</div><div class="jt" id="p2t">تصفّح الشركاء</div><div class="jd" id="p2d">استكشف جميع الفئات</div></div>
+      <div class="js"><div class="jn jn3">3</div><div class="jt" id="p3t">أرسل الطلبات</div><div class="jd" id="p3d">قدّم طلبات التعاون</div></div>
+      <div class="js"><div class="jn jn4">4</div><div class="jt" id="p4t">تواصل واتفق</div><div class="jd" id="p4d">أبرم اتفاقيات الشراكة</div></div>
+      <div class="js"><div class="jn jn5">5</div><div class="jt" id="p5t">نجاح الفعالية</div><div class="jd" id="p5d">نفّذ مع أفضل فريق</div></div>
+    </div>
+  </div></div>
+
+  <div class="sec" style="background:#fff"><div class="ctn">
+    <div class="bdg" id="prtg2-t">التسعير</div>
+    <h2 class="st" id="pct">نموذج تسعير شفاف وبسيط</h2>
+    <p class="ss" id="pcs">تعتمد المنصة على نموذج تسعير بسيط وشفاف يجمع بين العمولات والاشتراكات، لضمان تجربة موثوقة لجميع الأطراف.</p>
+    <div class="pg3">
+      <div class="pc"><div class="pp">10<span>%</span></div><div class="pt" id="pc1t">إدارة الفعاليات</div><div class="pd" id="pc1d">تأخذ المنصة عمولة 10% من قيمة العقد بين الشركة ومزود الخدمة.</div><div style="margin-top:18px"><button class="btn bp" style="width:100%;justify-content:center;font-size:.78rem;padding:8px" onclick="gp('ev')" id="pc1b">ابدأ الآن</button></div><div class="pbar" style="background:var(--bl)"></div></div>
+      <div class="pc ft"><div class="pp">15<span>%</span></div><div class="pt" id="pc2t">المؤثرون</div><div class="pd" id="pc2d">تأخذ المنصة عمولة 15% من قيمة الاتفاق مع المؤثر.</div><div style="margin-top:18px"><button class="btn brd" style="width:100%;justify-content:center;font-size:.78rem;padding:8px" onclick="gp('inf')" id="pc2b">اكتشف المؤثرين</button></div><div class="pbar" style="background:var(--rd)"></div></div>
+      <div class="pc"><div class="pp">5<span>%</span></div><div class="pt" id="pc3t">الرعاة</div><div class="pd" id="pc3d">تأخذ المنصة عمولة 5% من قيمة اتفاقية الرعاية.</div><div style="margin-top:18px"><button class="btn bp" style="width:100%;justify-content:center;font-size:.78rem;padding:8px" onclick="gp('sp')" id="pc3b">استكشف الرعاة</button></div><div class="pbar" style="background:linear-gradient(90deg,var(--bl),var(--rd))"></div></div>
+    </div>
+  </div></div>
+
+  <div class="sec" style="background:var(--bg)" id="ct-sec"><div class="ctn">
+    <div class="bdg" id="cttg-t">تواصل معنا</div>
+    <h2 class="st" id="cth">نحن هنا للمساعدة</h2>
+    <p class="ss" id="ctd">هل لديك استفسار؟ راسلنا وسنرد عليك في أقرب وقت.</p>
+    <div class="cf">
+      <div class="fg"><label id="cf1">الاسم</label><input type="text" id="cf-n"></div>
+      <div class="fg"><label id="cf2">البريد الإلكتروني</label><input type="email" id="cf-e"></div>
+      <div class="fg"><label id="cf3">الاستفسار</label><textarea id="cf-m" rows="4"></textarea></div>
+      <button class="btn brd" style="width:100%;justify-content:center" onclick="sCt()" id="cf-btn">إرسال</button>
+    </div>
+  </div></div>
+
+  <div class="sec" style="background:#fff"><div class="ctn">
+    <div class="bdg" id="hfqtg-t">الأسئلة الشائعة</div>
+    <h2 class="st" id="hfqh">الأسئلة الأكثر شيوعاً</h2>
+    <div class="fql" id="hfaq"></div>
+  </div></div>
+</div>
+
+<!-- INFLUENCERS -->
+<div class="pg" id="pg-inf">
+  <div class="ph"><div class="ctn"><h1 id="ih1">المؤثرون</h1><p id="ihp">تواصل مع أبرز صنّاع المحتوى في المملكة العربية السعودية.</p></div></div>
+  <div class="sec"><div class="ctn">
+    <div class="rb"><div class="rh" onclick="tRb('irbb','irbt')"><div><h3 id="irh">سجّل كمؤثر</h3><p id="irp">اختياري — سجّل معلوماتك وتواصل مع العلامات التجارية</p></div><div class="rtg" id="irbt">+</div></div>
+    <div class="rbd" id="irbb">
+      <div class="rg"><div class="fg"><label id="ir1">الاسم الكامل</label><input type="text"></div><div class="fg"><label id="ir2">حسابك</label><input type="text"></div><div class="fg"><label id="ir3">القطاع</label><select id="ics"></select></div><div class="fg"><label id="ir4">عدد المتابعين</label><input type="text"></div></div>
+      <div class="fg"><label id="ir5">المنصات</label><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:5px" id="iplat"></div></div>
+      <div class="fg"><label id="ir6">نبذة عنك</label><textarea rows="3"></textarea></div>
+      <button class="btn bp" style="font-size:.8rem;padding:7px 18px" onclick="ts(L.rg)" id="irb">إرسال التسجيل</button>
+    </div></div>
+    <div class="fb2" id="ifb"></div>
+    <div class="g4" id="igd"></div>
+    <div class="divl"></div>
+    <div class="bdg" id="ifqtg-t">الأسئلة الشائعة</div>
+    <h2 class="st" style="margin-top:4px" id="ifqh">أسئلة المؤثرين</h2>
+    <div class="fql" id="ifaq"></div>
+  </div></div>
+</div>
+
+<!-- SPONSORS -->
+<div class="pg" id="pg-sp">
+  <div class="ph"><div class="ctn"><h1 id="sh1">الرعاة</h1><p id="shp">تشارك مع كبرى العلامات السعودية لتعزيز فعالياتك.</p></div></div>
+  <div class="sec"><div class="ctn">
+    <div class="rb"><div class="rh" onclick="tRb('srbb','srbt')"><div><h3 id="srh">سجّل كراعٍ</h3><p id="srp">اختياري — سجّل معلومات شركتك</p></div><div class="rtg" id="srbt">+</div></div>
+    <div class="rbd" id="srbb">
+      <div class="rg"><div class="fg"><label id="sr1">اسم الشركة</label><input type="text"></div><div class="fg"><label id="sr2">رقم السجل التجاري</label><input type="text"></div><div class="fg"><label id="sr3">الفئة</label><select id="stier"></select></div><div class="fg"><label id="sr4">القطاع</label><select id="sind"></select></div></div>
+      <div class="fg"><label id="sr5">إرفاق الملف التعريفي (اختياري)</label><input type="file"></div>
+      <button class="btn bp" style="font-size:.8rem;padding:7px 18px" onclick="ts(L.rg)" id="srb">إرسال التسجيل</button>
+    </div></div>
+    <div class="fb2" id="sfb"></div>
+    <div id="spc"></div>
+    <div class="divl"></div>
+    <div class="bdg" id="sfqtg-t">الأسئلة الشائعة</div>
+    <h2 class="st" style="margin-top:4px" id="sfqh">أسئلة الرعاة</h2>
+    <div class="fql" id="sfaq"></div>
+  </div></div>
+</div>
+
+<!-- EVENTS -->
+<div class="pg" id="pg-ev">
+  <div class="ph"><div class="ctn"><h1 id="eh1">إدارة الفعاليات</h1><p id="ehp">اعثر على أفضل شركات الفعاليات لحدثك القادم.</p></div></div>
+  <div class="sec"><div class="ctn">
+    <div class="rb"><div class="rh" onclick="tRb('erbb','erbt')"><div><h3 id="erh">سجّل كشركة فعاليات</h3><p id="erp">اختياري — انضم كمزود خدمة</p></div><div class="rtg" id="erbt">+</div></div>
+    <div class="rbd" id="erbb">
+      <div class="rg"><div class="fg"><label id="er1">اسم الشركة</label><input type="text"></div><div class="fg"><label id="er2">رقم السجل التجاري</label><input type="text"></div><div class="fg"><label id="er3">رقم التواصل</label><input type="tel"></div><div class="fg"><label id="er4">الموقع الإلكتروني</label><input type="url" placeholder="https://"></div></div>
+      <div class="fg"><label id="er5">نبذة عن الشركة</label><textarea rows="3"></textarea></div>
+      <div class="fg"><label id="er6">إرفاق الملف التعريفي (اختياري)</label><input type="file"></div>
+      <button class="btn bp" style="font-size:.8rem;padding:7px 18px" onclick="ts(L.rg)" id="erb">إرسال التسجيل</button>
+    </div></div>
+    <div class="g4" id="evg"></div>
+    <div class="divl"></div>
+    <div class="bdg" id="efqtg-t">الأسئلة الشائعة</div>
+    <h2 class="st" style="margin-top:4px" id="efqh">أسئلة الفعاليات</h2>
+    <div class="fql" id="efaq"></div>
+  </div></div>
+</div>
+
+<!-- ABOUT -->
+<div class="pg" id="pg-abt">
+  <div class="ph"><div class="ctn"><h1 id="abh1">من نحن</h1><p id="abhp">تعرّف على منصة وَصـل ورسالتنا.</p></div></div>
+  <div class="sec"><div class="ctn"><div style="max-width:840px" id="abcnt"></div></div></div>
+</div>
+
+<!-- PROFILE -->
+<div class="pg" id="pg-prof">
+  <div class="sec"><div class="ctn">
+    <button class="bbtn" id="bkb" onclick="gBack()">← رجوع</button>
+    <div class="card" style="padding:28px" id="prfb"></div>
+  </div></div>
+</div>
+
+<footer><div class="ctn">
+  <div class="ftg">
+    <div class="ftb"><div class="logo" style="color:#fff">وَصـل <span style="color:var(--rd)">·</span> <span style="color:rgba(255,255,255,.4);font-size:.88rem">Wasl</span></div><p id="ftd">منصة تجمع شركاء الفعاليات في مكان واحد.</p></div>
+    <div class="ftc"><h4 id="fts">الخدمات</h4><ul><li><span onclick="gp('sp')" id="fs1">الرعاة</span></li><li><span onclick="gp('ev')" id="fs2">إدارة الفعاليات</span></li><li><span onclick="gp('inf')" id="fs3">المؤثرون</span></li></ul></div>
+    <div class="ftc"><h4 id="ftcc">الشركة</h4><ul><li><span onclick="gp('abt')" id="fca">من نحن</span></li><li><span onclick="sCt2()" id="fcc">تواصل معنا</span></li></ul></div>
+    <div class="ftc"><h4 id="fta">الحساب</h4><ul><li><span onclick="oM('auth','login')" id="fal">تسجيل الدخول</span></li><li><span onclick="oM('auth','signup')" id="far">إنشاء حساب</span></li></ul></div>
+  </div>
+  <div class="ftbot"><p id="fcp">© 2026 منصة وَصـل. جميع الحقوق محفوظة.</p><p id="ftg2">يجمع صنّاع الحدث معاً</p></div>
+</div></footer>
+
+<!-- MODALS -->
+<div class="mb" id="m-inf"><div class="modal">
+  <button class="mcl" onclick="cM('m-inf')">✕</button>
+  <div class="mh" id="mih">التواصل مع المؤثر</div>
+  <div class="mts"><button class="mt on" onclick="iT('ev')" id="it1">حضور فعالية</button><button class="mt" onclick="iT('ad')" id="it2">طلب إعلان</button></div>
+  <div id="miev"><div class="fg"><label id="ie1">اسم الفعالية</label><input type="text"></div><div class="fg"><label id="ie2">موقع الفعالية</label><input type="text"></div><div class="fg"><label id="ie3">تاريخ الفعالية</label><input type="date"></div><div class="fg"><label id="ie4">الأتعاب المتوقعة (ريال)</label><input type="number"></div><div class="fnote" id="ie5">الأتعاب بالاتفاق بين المؤثر والشركة.</div><button class="btn brd" style="width:100%;justify-content:center" onclick="sF()" id="ies">إرسال الطلب</button></div>
+  <div id="miad" class="dn"><div class="fg"><label id="ia1">طريقة التواصل</label><select><option>Instagram</option><option>Email</option><option>WhatsApp</option></select></div><div class="fg"><label id="ia2">نوع الإعلان</label><select id="ia2s"></select></div><div class="fg"><label id="ia3">نوع التعاون</label><select id="ia3s"></select></div><div class="fg"><label id="ia4">التفاصيل</label><textarea></textarea></div><div class="fnote" id="ia5">الأتعاب بالاتفاق بين المؤثر والشركة.</div><button class="btn brd" style="width:100%;justify-content:center" onclick="sF()" id="ias">إرسال الطلب</button></div>
+</div></div>
+<div class="mb" id="m-sp"><div class="modal">
+  <button class="mcl" onclick="cM('m-sp')">✕</button>
+  <div class="mh" id="msh">طلب رعاية</div>
+  <div class="fg"><label id="ms1">اسم الشركة</label><input type="text"></div><div class="fg"><label id="ms2">رقم السجل التجاري</label><input type="text"></div><div class="fg"><label id="ms3">الفئة</label><select id="ms3s"></select></div><div class="fg"><label id="ms4">سبب الرعاية</label><textarea></textarea></div><div class="fg"><label id="ms5">مرفق (اختياري)</label><input type="file"></div>
+  <button class="btn bp" style="width:100%;justify-content:center" onclick="sF()" id="mss">إرسال الطلب</button>
+</div></div>
+<div class="mb" id="m-ev"><div class="modal">
+  <button class="mcl" onclick="cM('m-ev')">✕</button>
+  <div class="mh" id="meh">طلب خدمة فعالية</div>
+  <div class="fg"><label id="me1">اسم الفعالية</label><input type="text"></div><div class="fg"><label id="me2">موقع الفعالية</label><input type="text"></div><div class="fg"><label id="me3">وقت وتاريخ الفعالية</label><input type="datetime-local"></div><div class="fg"><label id="me4">فئة الفعالية</label><select id="me4s"></select></div><div class="fg"><label id="me5">الميزانية (ريال)</label><input type="number"></div>
+  <button class="btn brd" style="width:100%;justify-content:center" onclick="sF()" id="mes">إرسال الطلب</button>
+</div></div>
+<div class="mb" id="m-auth"><div class="modal">
+  <button class="mcl" onclick="cM('m-auth')">✕</button>
+  <div class="ats"><button class="at on" onclick="aT('login')" id="atl">تسجيل الدخول</button><button class="at" onclick="aT('signup')" id="ats2">إنشاء حساب</button></div>
+  <div id="afl"><div class="fg"><label id="ale">البريد الإلكتروني</label><input type="email" id="le"></div><div class="fg"><label id="alp">كلمة المرور</label><input type="password" id="lp"></div><div style="text-align:right;margin-bottom:12px"><span style="font-size:.8rem;color:var(--bl);cursor:pointer;font-weight:700" onclick="sFg()" id="alfg">نسيت كلمة المرور؟</span></div><button class="btn bp" style="width:100%;justify-content:center" onclick="dLg()" id="alb">تسجيل الدخول</button></div>
+  <div id="afs" class="dn"><div class="fg"><label id="asn">الاسم الكامل</label><input type="text" id="sn"></div><div class="fg"><label id="asp">رقم الهاتف</label><input type="tel" id="sph"></div><div class="fg"><label id="ase">البريد الإلكتروني</label><input type="email" id="se"></div><div class="fg"><label id="asd">تاريخ الميلاد</label><input type="date" id="sd"></div><div class="fg"><label id="asw">كلمة المرور</label><input type="password" id="sw"></div><button class="btn bp" style="width:100%;justify-content:center" onclick="dSu()" id="asb">إنشاء حساب</button></div>
+  <div id="aff" class="dn"><p style="color:var(--gr);font-size:.84rem;margin-bottom:12px" id="affd">أدخل بريدك وسنرسل رابط إعادة التعيين.</p><div class="fg"><label id="afe">البريد الإلكتروني</label><input type="email" id="fge"></div><button class="btn bp" style="width:100%;justify-content:center" onclick="dRs()" id="afb">إرسال رابط الاسترداد</button><button style="margin-top:9px;background:none;border:none;color:var(--bl);cursor:pointer;font-weight:700;font-family:inherit;font-size:.83rem" onclick="aT('login')" id="afbk">← رجوع</button></div>
+</div></div>
+
+<script>
+/* ── read saved language (default ar) ── */
+var lng='ar';
+try{var _s=localStorage.getItem('wl');if(_s==='en')lng='en';}catch(e){}
+
+var prevP='home',curP='home',curIF='All',curSF='All';
+var users=[];try{users=JSON.parse(localStorage.getItem('wu')||'[]');}catch(e){}
+var mobOpen=false;
+
+/* Apply language+direction immediately on body */
+function applyDir(l){
+  document.body.classList.toggle('ar',l==='ar');
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.documentElement.classList.toggle('ar-mode',l==='ar');
+}
+applyDir(lng); /* called synchronously before data init */
+
+function tMob(){mobOpen=!mobOpen;var m=document.getElementById('mob-menu');if(m)m.classList.toggle('open',mobOpen)}
+function cMob(){mobOpen=false;var m=document.getElementById('mob-menu');if(m)m.classList.remove('open')}
+
+var SPS={ar:{"بنوك وخدمات مالية":{t:"platinum",items:[{n:"البنك الأهلي السعودي",en:"Saudi National Bank (SNB)",d:"أكبر بنك في المملكة، تأسس من اندماج البنك الأهلي التجاري وسامبا عام 2021.",de:"Saudi Arabia's largest bank, formed from the merger of NCB and Samba in 2021.",ind:"مالية",ik:"Finance"},{n:"اس تي سي باي",en:"STC Pay",d:"محفظة إلكترونية رائدة تابعة لمجموعة STC.",de:"Leading digital wallet by STC Group.",ind:"مالية",ik:"Finance"}]},"اتصالات":{t:"gold",items:[{n:"موبايلي",en:"Mobily",d:"ثاني أكبر شركة اتصالات في المملكة.",de:"Saudi Arabia's second-largest telecom.",ind:"اتصالات",ik:"Telecom"}]},"تجارة إلكترونية وتسوق":{t:"gold",items:[{n:"نون",en:"Noon",d:"منصة تجارة إلكترونية خليجية كبرى.",de:"Major Gulf e-commerce platform.",ind:"تجارة إلكترونية",ik:"E-commerce"},{n:"نمشي",en:"Namshi",d:"منصة تسوق إلكتروني متخصصة في الأزياء.",de:"Fashion e-commerce platform.",ind:"تجارة إلكترونية",ik:"E-commerce"},{n:"ستايلي",en:"Stylee",d:"تطبيق سعودي للتسوق في الموضة والأزياء.",de:"Saudi fashion and beauty app.",ind:"تجارة إلكترونية",ik:"E-commerce"},{n:"نايس ون",en:"Nice One",d:"منصة سعودية متخصصة في منتجات الجمال.",de:"Saudi beauty platform.",ind:"تجارة إلكترونية",ik:"E-commerce"},{n:"السيف جاليري",en:"Al Seif Gallery",d:"سلسلة متاجر سعودية للهدايا والديكور.",de:"Saudi gifts and décor chain.",ind:"تجارة إلكترونية",ik:"E-commerce"}]},"مطاعم":{t:"silver",items:[{n:"كودو",en:"Kudu",d:"سلسلة مطاعم وجبات سريعة سعودية تأسست 1992.",de:"Saudi fast food chain, founded 1992.",ind:"مأكولات",ik:"F&B"},{n:"هرفي",en:"Herfy",d:"سلسلة مطاعم وجبات سريعة سعودية تأسست 1981.",de:"Saudi fast food chain, founded 1981.",ind:"مأكولات",ik:"F&B"}]},"توصيل طعام ومقاضي":{t:"silver",items:[{n:"هنقرستيشن",en:"HungerStation",d:"منصة سعودية رائدة لتوصيل الطعام.",de:"Leading Saudi food delivery platform.",ind:"توصيل",ik:"Delivery"},{n:"جاهز",en:"Jahez",d:"منصة سعودية لتوصيل الطعام والبقالة، تأسست 2016.",de:"Saudi food delivery, founded 2016.",ind:"توصيل",ik:"Delivery"},{n:"نينجا",en:"Ninja",d:"تطبيق سعودي للتوصيل السريع، تأسس 2022.",de:"Saudi quick delivery, founded 2022.",ind:"توصيل",ik:"Delivery"}]},"قهوة ومشروبات":{t:"silver",items:[{n:"بارنز",en:"Barn's",d:"سلسلة قهوة سعودية.",de:"Saudi coffee chain.",ind:"قهوة",ik:"Coffee"},{n:"نمق",en:"Nomq Coffee",d:"سلسلة قهوة سعودية ناشئة.",de:"Emerging Saudi specialty coffee.",ind:"قهوة",ik:"Coffee"},{n:"كالتورا",en:"Cultura Coffee",d:"سلسلة قهوة سعودية متخصصة.",de:"Saudi specialty coffee chain.",ind:"قهوة",ik:"Coffee"},{n:"سو ماتشا",en:"So Matcha",d:"علامة سعودية ناشئة متخصصة في مشروبات الماتشا.",de:"Saudi matcha brand.",ind:"قهوة",ik:"Coffee"}]},"أزياء وموضة":{t:"silver",items:[{n:"سيار",en:"Sayyar",d:"علامة سعودية متخصصة في مستلزمات الرجل السعودي.",de:"Saudi men's traditional wear brand.",ind:"أزياء",ik:"Fashion"},{n:"أصايل لاين",en:"Asayel Line",d:"علامة سعودية لتصميم العبايات الفاخرة.",de:"Saudi luxury abaya design brand.",ind:"أزياء",ik:"Fashion"}]},"عطور وعود":{t:"silver",items:[{n:"العربية للعود",en:"Al Arabiya Lil Oud",d:"شركة سعودية متخصصة في العود والعطور الشرقية.",de:"Saudi oud and perfume company.",ind:"عطور",ik:"Perfumes"},{n:"الماجد للعود",en:"Al Majid for Oud",d:"علامة سعودية راسخة في العطور والعود.",de:"Established Saudi luxury fragrance brand.",ind:"عطور",ik:"Perfumes"},{n:"رسيس",en:"Rasees",d:"براند سعودي للعطور الفاخرة، أكثر من 80 فرع.",de:"Saudi luxury perfumes, 80+ branches.",ind:"عطور",ik:"Perfumes"},{n:"لافيرن",en:"Laverne",d:"علامة عطور سعودية تأسست 2015.",de:"Saudi fragrance brand, founded 2015.",ind:"عطور",ik:"Perfumes"}]},"طيران":{t:"gold",items:[{n:"الخطوط السعودية",en:"Saudia",d:"الناقل الوطني الرسمي للمملكة، تأسس 1945.",de:"Saudi Arabia's official national carrier, founded 1945.",ind:"طيران",ik:"Aviation"},{n:"طيران الرياض",en:"Riyadh Air",d:"شركة طيران سعودية جديدة، مملوكة لصندوق الاستثمارات العامة.",de:"New Saudi airline, owned by PIF.",ind:"طيران",ik:"Aviation"}]},"صحة ومستشفيات":{t:"platinum",items:[{n:"مجموعة دكتور سليمان الحبيب",en:"Dr. Sulaiman Al Habib Medical Group",d:"مجموعة مستشفيات سعودية كبرى تأسست 1995.",de:"Major Saudi hospital group, founded 1995.",ind:"صحة",ik:"Healthcare"},{n:"مستشفى دله",en:"Dallah Hospital",d:"مستشفى سعودي خاص رائد في الرياض، تأسس 1985.",de:"Leading private Saudi hospital, founded 1985.",ind:"صحة",ik:"Healthcare"}]},"إلكترونيات وتقنية":{t:"silver",items:[{n:"اكسترا",en:"eXtra",d:"سلسلة متاجر سعودية للإلكترونيات والأجهزة المنزلية.",de:"Saudi electronics and home appliances chain.",ind:"تقنية",ik:"Tech"}]},"كتب وقرطاسية":{t:"bronze",items:[{n:"جرير",en:"Jarir Bookstore",d:"سلسلة متاجر سعودية تأسست 1979.",de:"Saudi bookstore chain, founded 1979.",ind:"تعليم",ik:"Education"}]},"ورود وهدايا":{t:"bronze",items:[{n:"فلاورد",en:"Floward",d:"منصة سعودية لتوصيل الورود والهدايا، تأسست 2017، جمعت أكثر من 190 مليون دولار.",de:"Saudi flower delivery startup, founded 2017, raised over $190M.",ind:"هدايا",ik:"Gifts"}]}},en:{"Banks & Finance":{t:"platinum",items:[{n:"Saudi National Bank (SNB)",en:"Saudi National Bank (SNB)",d:"Saudi Arabia's largest bank, formed from the merger of NCB and Samba in 2021.",de:"Saudi Arabia's largest bank.",ind:"Finance",ik:"Finance"},{n:"STC Pay",en:"STC Pay",d:"Leading digital wallet by STC Group.",de:"Leading digital wallet.",ind:"Finance",ik:"Finance"}]},"Telecom":{t:"gold",items:[{n:"Mobily",en:"Mobily",d:"Saudi Arabia's second-largest telecom.",de:"Second-largest telecom.",ind:"Telecom",ik:"Telecom"}]},"E-commerce & Shopping":{t:"gold",items:[{n:"Noon",en:"Noon",d:"Major Gulf e-commerce platform.",de:"Gulf e-commerce.",ind:"E-commerce",ik:"E-commerce"},{n:"Namshi",en:"Namshi",d:"Fashion e-commerce platform.",de:"Fashion e-commerce.",ind:"E-commerce",ik:"E-commerce"},{n:"Stylee",en:"Stylee",d:"Saudi fashion and beauty app.",de:"Fashion app.",ind:"E-commerce",ik:"E-commerce"},{n:"Nice One",en:"Nice One",d:"Saudi beauty platform.",de:"Beauty platform.",ind:"E-commerce",ik:"E-commerce"},{n:"Al Seif Gallery",en:"Al Seif Gallery",d:"Saudi gifts and décor chain.",de:"Gifts chain.",ind:"E-commerce",ik:"E-commerce"}]},"Restaurants":{t:"silver",items:[{n:"Kudu",en:"Kudu",d:"Saudi fast food chain, founded 1992.",de:"Fast food, 1992.",ind:"F&B",ik:"F&B"},{n:"Herfy",en:"Herfy",d:"Saudi fast food chain, founded 1981.",de:"Fast food, 1981.",ind:"F&B",ik:"F&B"}]},"Food & Grocery Delivery":{t:"silver",items:[{n:"HungerStation",en:"HungerStation",d:"Leading Saudi food delivery platform.",de:"Food delivery.",ind:"Delivery",ik:"Delivery"},{n:"Jahez",en:"Jahez",d:"Saudi food delivery, founded 2016.",de:"Food delivery, 2016.",ind:"Delivery",ik:"Delivery"},{n:"Ninja",en:"Ninja",d:"Saudi quick delivery, founded 2022.",de:"Quick delivery.",ind:"Delivery",ik:"Delivery"}]},"Coffee & Beverages":{t:"silver",items:[{n:"Barn's",en:"Barn's",d:"Saudi coffee chain.",de:"Coffee chain.",ind:"Coffee",ik:"Coffee"},{n:"Nomq Coffee",en:"Nomq Coffee",d:"Emerging Saudi specialty coffee.",de:"Specialty coffee.",ind:"Coffee",ik:"Coffee"},{n:"Cultura Coffee",en:"Cultura Coffee",d:"Saudi specialty coffee chain.",de:"Specialty coffee.",ind:"Coffee",ik:"Coffee"},{n:"So Matcha",en:"So Matcha",d:"Saudi matcha brand.",de:"Matcha brand.",ind:"Coffee",ik:"Coffee"}]},"Fashion & Accessories":{t:"silver",items:[{n:"Sayyar",en:"Sayyar",d:"Saudi men's traditional wear.",de:"Traditional wear.",ind:"Fashion",ik:"Fashion"},{n:"Asayel Line",en:"Asayel Line",d:"Saudi luxury abaya brand.",de:"Luxury abaya.",ind:"Fashion",ik:"Fashion"}]},"Perfumes & Oud":{t:"silver",items:[{n:"Al Arabiya Lil Oud",en:"Al Arabiya Lil Oud",d:"Saudi oud and perfume company.",de:"Oud and perfume.",ind:"Perfumes",ik:"Perfumes"},{n:"Al Majid for Oud",en:"Al Majid for Oud",d:"Established Saudi fragrance brand.",de:"Fragrance brand.",ind:"Perfumes",ik:"Perfumes"},{n:"Rasees",en:"Rasees",d:"Saudi luxury perfumes, 80+ branches.",de:"Luxury perfumes.",ind:"Perfumes",ik:"Perfumes"},{n:"Laverne",en:"Laverne",d:"Saudi fragrance brand, founded 2015.",de:"Fragrance, 2015.",ind:"Perfumes",ik:"Perfumes"}]},"Aviation":{t:"gold",items:[{n:"Saudia",en:"Saudia",d:"Saudi national carrier, founded 1945.",de:"National carrier.",ind:"Aviation",ik:"Aviation"},{n:"Riyadh Air",en:"Riyadh Air",d:"New Saudi airline, owned by PIF.",de:"New airline.",ind:"Aviation",ik:"Aviation"}]},"Healthcare":{t:"platinum",items:[{n:"Dr. Sulaiman Al Habib Medical Group",en:"Dr. Sulaiman Al Habib Medical Group",d:"Major Saudi hospital group, founded 1995.",de:"Hospital group.",ind:"Healthcare",ik:"Healthcare"},{n:"Dallah Hospital",en:"Dallah Hospital",d:"Leading private hospital in Riyadh, founded 1985.",de:"Private hospital.",ind:"Healthcare",ik:"Healthcare"}]},"Electronics & Tech":{t:"silver",items:[{n:"eXtra",en:"eXtra",d:"Saudi electronics and home appliances chain.",de:"Electronics chain.",ind:"Tech",ik:"Tech"}]},"Books & Stationery":{t:"bronze",items:[{n:"Jarir Bookstore",en:"Jarir Bookstore",d:"Saudi bookstore chain, founded 1979.",de:"Bookstore, 1979.",ind:"Education",ik:"Education"}]},"Flowers & Gifts":{t:"bronze",items:[{n:"Floward",en:"Floward",d:"Saudi flower delivery startup, founded 2017, raised over $190M.",de:"Flower delivery.",ind:"Gifts",ik:"Gifts"}]}}};
+
+var SP_AR=["الكل","مالية","اتصالات","تجارة إلكترونية","مأكولات","توصيل","قهوة","أزياء","عطور","طيران","صحة","تقنية","تعليم","هدايا"];
+var SP_EN=["All","Finance","Telecom","E-commerce","F&B","Delivery","Coffee","Fashion","Perfumes","Aviation","Healthcare","Tech","Education","Gifts"];
+var SP_KEY=["All","Finance","Telecom","E-commerce","F&B","Delivery","Coffee","Fashion","Perfumes","Aviation","Healthcare","Tech","Education","Gifts"];
+var SP_FORM={ar:["مالية","اتصالات","تجارة إلكترونية","مأكولات","توصيل","قهوة","أزياء","عطور","طيران","صحة","تقنية","تعليم","هدايا"],en:["Finance","Telecom","E-commerce","F&B","Delivery","Coffee","Fashion","Perfumes","Aviation","Healthcare","Tech","Education","Gifts"]};
+
+var EVC={ar:[{n:"MUV — موف",d:"شركة سعودية متخصصة في تنظيم وإدارة الفعاليات والعلاقات العامة.",url:"http://muvsa.co"},{n:"MustBee — مست بي",d:"شركة سعودية متخصصة في تصميم وتنفيذ أجنحة المعارض وتنظيم الفعاليات، بخبرة تجاوزت 20 عاماً ومقرها جدة.",url:"http://mustbee.com"},{n:"WOTN — وتن",d:"شركة سعودية رائدة في تنظيم وإدارة المعارض والمؤتمرات والفعاليات بأسلوب 360 درجة.",url:"http://wotn.com.sa"},{n:"Rateyp — رتيب",d:"منصة سعودية وطنية لتنظيم المعارض والمؤتمرات والفعاليات منذ 2013، مقرها الرياض.",url:"http://rateyp.com"},{n:"Mintad — منطاد",d:"شركة سعودية متخصصة في تنفيذ وتنظيم وإدارة الفعاليات والمعارض والمؤتمرات والتواصل الداخلي.",url:"http://mitadsa.com"},{n:"Brick Agency — بريك",d:"وكالة سعودية متخصصة في تنظيم الفعاليات والبراندنج، مقرها الرياض.",url:"http://brickagency.net"},{n:"Triple P Events — تربل بي",d:"شركة سعودية متخصصة في التخطيط والإدارة والإنتاج وتوفير الكوادر للفعاليات.",url:"http://triple.p.events"},{n:"Imagination — إيماجينيشن",d:"وكالة عالمية لتصميم التجارب والفعاليات، مقرها الإقليمي في الرياض، تخدم كبار العملاء السعوديين ضمن رؤية 2030.",url:"http://imagination.com"},{n:"Expo Pro — إكسبو برو",d:"شركة سعودية لتنظيم الفعاليات والمؤتمرات داخل المملكة وخارجها.",url:"http://expopro.sa"},{n:"WTD Events — وتد",d:"شركة سعودية متخصصة في إدارة وتنظيم الفعاليات والمعارض وتقديم الأنشطة الترفيهية التفاعلية.",url:"http://wtdsa.com"}],en:[{n:"MUV",d:"Saudi company specializing in event management and public relations.",url:"http://muvsa.co"},{n:"MustBee",d:"Saudi company specializing in exhibition booth design and event management, with over 20 years of experience, headquartered in Jeddah.",url:"http://mustbee.com"},{n:"WOTN",d:"Leading Saudi company in organizing exhibitions, conferences and events with a 360-degree approach.",url:"http://wotn.com.sa"},{n:"Rateyp",d:"National Saudi platform for exhibitions, conferences and events since 2013, headquartered in Riyadh.",url:"http://rateyp.com"},{n:"Mintad",d:"Saudi company specializing in executing and managing events, exhibitions, conferences and internal communications.",url:"http://mitadsa.com"},{n:"Brick Agency",d:"Saudi agency specializing in event organization and branding, headquartered in Riyadh.",url:"http://brickagency.net"},{n:"Triple P Events",d:"Saudi company specializing in planning, management, production and staffing for events.",url:"http://triple.p.events"},{n:"Imagination",d:"Global experience design agency with regional HQ in Riyadh, serving major Saudi clients under Vision 2030.",url:"http://imagination.com"},{n:"Expo Pro",d:"Saudi company for organizing events and conferences locally and internationally.",url:"http://expopro.sa"},{n:"WTD Events",d:"Saudi company specializing in managing events, exhibitions and interactive entertainment activities.",url:"http://wtdsa.com"}]};
+
+var INF=[{n:"عبدالله السبع",en:"Abdullah Al-Sabe",c:"التقنية",ce:"Tech",d:"خبير تقني وإعلامي متخصص في عالم التكنولوجيا.",de:"Tech expert and media personality.",p:["Instagram","Snapchat","Twitter/X"],h:"@7alsabe"},{n:"فيصل السيف",en:"Faisal Al-Saif",c:"التقنية",ce:"Tech",d:"يوتيوبر متخصص في مراجعات التقنية والجوالات.",de:"YouTuber specializing in tech and smartphone reviews.",p:["YouTube","Twitter/X"],h:"UTD Saudi"},{n:"عبدالعزيز الحمادي",en:"Abdulaziz Al-Hammadi",c:"التقنية",ce:"Tech",d:"محتوى تقني وريادة أعمال رقمية.",de:"Tech and digital entrepreneurship.",p:["Twitter/X"],h:"@Abdulaziz_Hmadi"},{n:"سعود الهواوي",en:"Saud Al-Hawawi",c:"التقنية",ce:"Tech",d:"محتوى تقني مبسط للجمهور العربي.",de:"Simplified tech content.",p:["Snapchat"],h:"@saudalhomud"},{n:"تركي البدر",en:"Turki Al-Badr",c:"التقنية",ce:"Tech",d:"مراجعات تقنية شاملة على يوتيوب.",de:"Comprehensive tech reviews.",p:["YouTube"],h:""},{n:"ناصر القصبي",en:"Nasser Al-Qasabi",c:"الترفيه",ce:"Entertainment",d:"ممثل كوميدي سعودي بارز ونجم الشاشة.",de:"Prominent Saudi comedian and screen star.",p:["Twitter/X","Instagram"],h:"@algassabinasser"},{n:"فايز المالكي",en:"Fayez Al-Malki",c:"الترفيه",ce:"Entertainment",d:"ممثل كوميدي ومحتوى ترفيهي ساخر.",de:"Comedian and satirical entertainment.",p:["Instagram","Twitter/X","Snapchat"],h:"@fayezalmal"},{n:"إلهام علي",en:"Elham Ali",c:"الترفيه",ce:"Entertainment",d:"نجمة دراما سعودية ذات حضور قوي.",de:"Saudi drama star.",p:["Instagram"],h:""},{n:"أسعد الزهراني",en:"Asaad Al-Zahrani",c:"الترفيه",ce:"Entertainment",d:"كوميديان سعودي بأسلوب شعبي مميز.",de:"Saudi comedian.",p:["Instagram"],h:""},{n:"حسن عسيري",en:"Hassan Asiri",c:"الترفيه",ce:"Entertainment",d:"كوميديا ومحتوى ترفيهي خفيف.",de:"Comedy and entertainment.",p:["Instagram"],h:""},{n:"طارق الحربي",en:"Tariq Al-Harbi",c:"الترفيه",ce:"Entertainment",d:"محتوى كوميدي وترفيهي يومي.",de:"Daily comedy and entertainment.",p:["Instagram"],h:""},{n:"إبراهيم صالح",en:"Ibrahim Saleh",c:"الترفيه",ce:"Entertainment",d:"صانع محتوى ترفيهي على يوتيوب.",de:"Entertainment creator on YouTube.",p:["YouTube"],h:""},{n:"عبدالعزيز الشهري",en:"Abdulaziz Al-Shehri",c:"الترفيه",ce:"Entertainment",d:"محتوى ترفيهي يومي على سناب شات.",de:"Daily entertainment on Snapchat.",p:["Snapchat"],h:""},{n:"محمد البيز",en:"Mohammed Al-Bayyiz",c:"الترفيه",ce:"Entertainment",d:"محتوى ترفيهي يومي.",de:"Daily entertainment.",p:["Snapchat"],h:""},{n:"مصعب المالكي",en:"Musab Al-Malki",c:"الترفيه",ce:"Entertainment",d:"محتوى ترفيهي كوميدي.",de:"Comedy entertainment.",p:["Snapchat"],h:""},{n:"فارس البشيري",en:"Fares Al-Bushairi",c:"الترفيه",ce:"Entertainment",d:"برامج وإعلام وتقديم.",de:"Programs and media.",p:["Instagram"],h:""},{n:"أبو ربيعة",en:"Abu Rabiaa",c:"الترفيه",ce:"Entertainment",d:"محتوى ترفيهي شعبي.",de:"Popular entertainment.",p:["Snapchat"],h:""},{n:"داليا مبارك",en:"Dalia Mubarak",c:"الفن والموسيقى",ce:"Music & Arts",d:"مغنية خليجية بارزة وفنانة متعددة المواهب.",de:"Prominent Gulf singer.",p:["Instagram","Twitter/X"],h:"@daliamubarakofficial"},{n:"عايض يوسف",en:"Ayedh Yousif",c:"الفن والموسيقى",ce:"Music & Arts",d:"فنان شاب ذو أسلوب موسيقي مميز.",de:"Young artist with a distinctive style.",p:["Instagram","YouTube"],h:""},{n:"لجين عمران",en:"Lujain Omran",c:"اللايف ستايل",ce:"Lifestyle",d:"إعلامية سعودية بارزة ومؤثرة في عالم اللايف ستايل.",de:"Prominent Saudi media personality.",p:["Instagram"],h:"@lojainomran"},{n:"ملاك الحسيني",en:"Malak Al-Husseini",c:"اللايف ستايل",ce:"Lifestyle",d:"يوميات وسفر وأسلوب حياة عصري.",de:"Daily vlogs, travel, and lifestyle.",p:["Instagram"],h:""},{n:"غيداء صالح",en:"Ghaidaa Saleh",c:"اللايف ستايل",ce:"Lifestyle",d:"محتوى لايف ستايل يومي.",de:"Daily lifestyle content.",p:["Snapchat"],h:"@ghaida.2"},{n:"عزيز مسمار",en:"Aziz Mismar",c:"اللايف ستايل",ce:"Lifestyle",d:"محتوى ترفيهي ويوميات.",de:"Entertainment and daily vlogs.",p:["Snapchat","TikTok"],h:""},{n:"أفنان الباتل",en:"Afnan Al-Batel",c:"اللايف ستايل",ce:"Lifestyle",d:"محتوى لايف ستايل يومي.",de:"Daily lifestyle content.",p:["Snapchat","Instagram"],h:""},{n:"فيصل المنضور",en:"Faisal Al-Mandour",c:"اللايف ستايل",ce:"Lifestyle",d:"يوميات وأسلوب حياة.",de:"Daily vlogs and lifestyle.",p:["Snapchat"],h:""},{n:"بدر السكران",en:"Badr Al-Sakran",c:"اللايف ستايل",ce:"Lifestyle",d:"محتوى لايف ستايل.",de:"Lifestyle content.",p:["Snapchat"],h:""},{n:"خالد البراك",en:"Khalid Al-Barrak",c:"اللايف ستايل",ce:"Lifestyle",d:"محتوى ترفيهي على انستقرام.",de:"Entertainment on Instagram.",p:["Instagram"],h:""},{n:"راكان الشايع",en:"Rakan Al-Shayea",c:"اللايف ستايل",ce:"Lifestyle",d:"يوميات وسناب شات.",de:"Daily vlogs on Snapchat.",p:["Snapchat"],h:""},{n:"سارة الودعاني",en:"Sarah Al-Wadaani",c:"الجمال",ce:"Beauty",d:"مؤثرة جمال ولايف ستايل بجمهور واسع.",de:"Beauty and lifestyle influencer.",p:["Snapchat","Instagram"],h:"@sarah_wad3ani"},{n:"جمانة بقنه",en:"Jumana Buqnah",c:"الجمال",ce:"Beauty",d:"محتوى جمال ولايف ستايل.",de:"Beauty and lifestyle content.",p:["Snapchat"],h:"@jbugnah"},{n:"يارا النملة",en:"Yara Al-Namlah",c:"الجمال",ce:"Beauty",d:"جمال وأزياء وأسلوب حياة.",de:"Beauty, fashion and lifestyle.",p:["Instagram","Snapchat"],h:"@yaralnamlah"},{n:"دلال الدوب",en:"Dalal Al-Doub",c:"الجمال",ce:"Beauty",d:"مكياج وجمال وتوتريال.",de:"Makeup, beauty and tutorials.",p:["Instagram"],h:""},{n:"خالد النمر",en:"Khalid Al-Namar",c:"الطب والصحة",ce:"Medical",d:"توعية طبية وصحية للجمهور العربي.",de:"Medical and health awareness.",p:["Twitter/X"],h:""},{n:"فهد الخضيري",en:"Fahad Al-Khudeiri",c:"الطب والصحة",ce:"Medical",d:"تغذية وصحة وعافية.",de:"Nutrition, health and wellness.",p:["Twitter/X"],h:""},{n:"عبدالإله القحطاني",en:"Abdulilah Al-Qahtani",c:"الطب والصحة",ce:"Medical",d:"محتوى طبي توعوي.",de:"Medical awareness content.",p:["Twitter/X"],h:""},{n:"يزيد الغنيم",en:"Yazeed Al-Ghunaim",c:"الطب والصحة",ce:"Medical",d:"توعية صحية وقضايا طبية.",de:"Health awareness.",p:["Twitter/X"],h:""},{n:"عمار العلولا",en:"Ammar Al-Alola",c:"الطب والصحة",ce:"Medical",d:"محتوى طبي متخصص.",de:"Specialized medical content.",p:["Twitter/X"],h:""},{n:"عبدالله الجمعة",en:"Abdullah Al-Jumaa",c:"السفر",ce:"Travel",d:"محتوى سفر وسياحة داخلية وخارجية.",de:"Travel and tourism content.",p:["Snapchat","YouTube"],h:""},{n:"أحمد الحربي",en:"Ahmad Al-Harbi",c:"السفر",ce:"Travel",d:"سياحة وسفر في المملكة والعالم.",de:"Tourism and travel.",p:["Snapchat"],h:""},{n:"محمد النحيت",en:"Mohammed Al-Nuhait",c:"السفر",ce:"Travel",d:"سفر ومغامرات بصرية.",de:"Travel and visual adventure.",p:["Instagram"],h:""},{n:"جو حطاب",en:"Joe Hattab",c:"السفر",ce:"Travel",d:"سفر عالمي وتوثيق ثقافات الشعوب.",de:"Global travel and cultures.",p:["YouTube"],h:""},{n:"عبدالله الفوزان",en:"Abdullah Al-Fawzan",c:"الأعمال",ce:"Business",d:"أعمال واستثمار ومحتوى اقتصادي.",de:"Business, investment and economic content.",p:["Twitter/X"],h:""},{n:"عبدالعزيز التركي",en:"Abdulaziz Al-Turki",c:"الأعمال",ce:"Business",d:"ريادة أعمال وتطوير مهني.",de:"Entrepreneurship and professional development.",p:["Twitter/X"],h:""},{n:"فهد البقمي",en:"Fahad Al-Buqami",c:"الأعمال",ce:"Business",d:"استثمار وتمويل شخصي.",de:"Investment and personal finance.",p:["Twitter/X"],h:""},{n:"عبدالله الراجحي",en:"Abdullah Al-Rajhi",c:"الأعمال",ce:"Business",d:"أعمال وتجارة.",de:"Business and commerce.",p:["Twitter/X"],h:""},{n:"عبدالرحمن الراجحي",en:"Abdulrahman Al-Rajhi",c:"الأعمال",ce:"Business",d:"أعمال وريادة وتنمية ذاتية.",de:"Business and entrepreneurship.",p:["Twitter/X"],h:""},{n:"بندريتا",en:"Banderita",c:"الألعاب",ce:"Gaming",d:"كوين الجيمنق السعودي على يوتيوب وسناب وتويتر.",de:"Saudi gaming queen.",p:["YouTube","Snapchat","Twitter/X"],h:"@BanderitaX"},{n:"أبو فله",en:"Abu Fallah",c:"الألعاب",ce:"Gaming",d:"محتوى ألعاب وترفيه على يوتيوب.",de:"Gaming on YouTube.",p:["YouTube"],h:""},{n:"أبو عمر فالكونز",en:"Abu Omar Falcons",c:"الألعاب",ce:"Gaming",d:"قيمنق وبث مباشر على تويتش.",de:"Gaming and streaming.",p:["Twitch"],h:""},{n:"ثنيان خالد",en:"Thunaian Khalid",c:"الألعاب",ce:"Gaming",d:"ألعاب إلكترونية ومحتوى يوتيوب.",de:"Electronic games and YouTube.",p:["YouTube"],h:""},{n:"مجرم قيمز",en:"Mojrem Games",c:"الألعاب",ce:"Gaming",d:"ألعاب ومراجعات على يوتيوب.",de:"Games and reviews.",p:["YouTube"],h:""},{n:"محمد المسفهلي",en:"Mohammed Al-Misfehli",c:"الألعاب",ce:"Gaming",d:"محتوى ألعاب إلكترونية.",de:"Electronic gaming.",p:["YouTube"],h:""},{n:"عبدالله الحسين",en:"Abdullah Al-Hussein",c:"البودكاست",ce:"Podcasts",d:"بودكاست يصير خير — حوارات ملهمة.",de:"Inspiring conversations podcast.",p:["Instagram","Twitter/X"],h:"@abdul_huss"},{n:"عبدالرحمن أبومالح",en:"Abdulrahman Abumalah",c:"البودكاست",ce:"Podcasts",d:"بودكاست فنجان — ثقافة وحوار.",de:"Finjan Podcast.",p:["YouTube"],h:"بودكاست فنجان"},{n:"أنس بخش",en:"Anas Bukhash",c:"البودكاست",ce:"Podcasts",d:"فكر وحوارات مع نخبة الضيوف.",de:"Conversations with elite guests.",p:["Instagram"],h:"@anasbukhash"},{n:"سالم الدوسري",en:"Salem Al-Dawsari",c:"الرياضة",ce:"Sports",d:"لاعب كرة قدم محترف ومؤثر رياضي.",de:"Professional footballer.",p:["Instagram"],h:""},{n:"يزيد الراجحي",en:"Yazeed Al-Rajhi",c:"الرياضة",ce:"Sports",d:"بطل رالي دولي ومحتوى رياضي.",de:"International rally champion.",p:["Instagram"],h:""},{n:"رهف عبدالله",en:"Rahaf Abdullah",c:"الرياضة",ce:"Sports",d:"لياقة بدنية وتحفيز وأسلوب حياة صحي.",de:"Fitness and healthy lifestyle.",p:["Instagram"],h:""},{n:"عبدالرحمن المطيري",en:"Abdulrahman Al-Mutairi",c:"الرياضة",ce:"Sports",d:"لياقة ويوميات رياضية.",de:"Fitness and sports vlogs.",p:["Snapchat"],h:""},{n:"سلطان الموسى",en:"Sultan Al-Mousa",c:"الكتب والفكر",ce:"Self Development",d:"كتب وفكر وتنمية معرفية.",de:"Books and intellectual content.",p:["Twitter/X"],h:""},{n:"أسامة المسلم",en:"Osama Al-Muslim",c:"الكتب والفكر",ce:"Self Development",d:"روائي سعودي بارز وكاتب بيست سيلر.",de:"Prominent Saudi bestselling novelist.",p:["Twitter/X","Instagram"],h:"@OsamahAlmuslim"},{n:"ياسر الحزيمي",en:"Yasser Al-Huzeimi",c:"التطوير الذاتي",ce:"Self Development",d:"تطوير ذات ومهارات حياتية.",de:"Self development and life skills.",p:["YouTube"],h:""},{n:"عائض القرني",en:"Ayed Al-Qarni",c:"الكتب والفكر",ce:"Self Development",d:"عالم ومفكر إسلامي ومحتوى ديني.",de:"Islamic scholar.",p:["Twitter/X","YouTube"],h:""},{n:"سيف القرعاوي",en:"Saif Al-Qaraawi",c:"الكتب والفكر",ce:"Self Development",d:"محتوى اجتماعي وفكري.",de:"Social and intellectual content.",p:["Twitter/X"],h:""},{n:"ناصر العودة",en:"Nasser Al-Oda",c:"الكتب والفكر",ce:"Self Development",d:"مفكر إسلامي ومحتوى فكري معمق.",de:"Islamic thinker.",p:["Twitter/X"],h:""},{n:"بن قاسم",en:"Bin Qasim",c:"الطبخ والطعام",ce:"Food",d:"محتوى طبخ وأكل على سناب شات.",de:"Cooking and food on Snapchat.",p:["Snapchat"],h:""},{n:"عبدالعزيز المطوع",en:"Abdulaziz Al-Mutawwa",c:"الطبخ والطعام",ce:"Food",d:"وصفات طبخ وتجارب مطاعم.",de:"Cooking recipes and restaurant experiences.",p:["Instagram"],h:""},{n:"عمر الوطبان",en:"Omar Al-Watban",c:"الطبخ والطعام",ce:"Food",d:"محتوى طبخ يومي.",de:"Daily cooking content.",p:["Snapchat"],h:""},{n:"هشام باعشن",en:"Hisham Baashen",c:"الطبخ والطعام",ce:"Food",d:"طبخ وتجارب غذائية متنوعة.",de:"Cooking and food experiences.",p:["Instagram"],h:""},{n:"عبدالعزيز الباز",en:"Abdulaziz Al-Baz",c:"التصوير",ce:"Photography",d:"مصور فوتوغرافي محترف.",de:"Professional photographer.",p:["Instagram"],h:""},{n:"عبدالله السعدون",en:"Abdullah Al-Saadoun",c:"التصوير",ce:"Photography",d:"تصوير إبداعي وفني.",de:"Creative and artistic photography.",p:["Instagram"],h:""},{n:"زياد الشعلان",en:"Ziad Al-Shaalan",c:"القانون",ce:"Law",d:"توعية قانونية مبسطة للجمهور.",de:"Simplified legal awareness.",p:["Twitter/X"],h:""}];
+
+var TIERS={ar:["بلاتيني","ذهبي","فضي","برونزي"],en:["Platinum","Gold","Silver","Bronze"]};
+var IC_KEY=["All","Tech","Entertainment","Music & Arts","Lifestyle","Beauty","Medical","Travel","Business","Gaming","Podcasts","Sports","Self Development","Food","Photography","Law"];
+var IC={ar:["الكل","التقنية","الترفيه","الفن والموسيقى","اللايف ستايل","الجمال","الطب والصحة","السفر","الأعمال","الألعاب","البودكاست","الرياضة","الكتب والفكر","الطبخ","التصوير","القانون"],en:["All","Tech","Entertainment","Music & Arts","Lifestyle","Beauty","Medical","Travel","Business","Gaming","Podcasts","Sports","Self Development","Food","Photography","Law"]};
+var IC_FORM={ar:["التقنية","الترفيه","الفن والموسيقى","اللايف ستايل","الجمال","الطب والصحة","السفر","الأعمال","الألعاب","البودكاست","الرياضة","الكتب والفكر","الطبخ","التصوير","القانون"],en:["Tech","Entertainment","Music & Arts","Lifestyle","Beauty","Medical","Travel","Business","Gaming","Podcasts","Sports","Self Development","Food","Photography","Law"]};
+var PLATS=["Instagram","TikTok","YouTube","Twitter/X","Snapchat","LinkedIn","Twitch","Spotify","Apple Podcasts"];
+var EVCATS={ar:["مؤتمر","فعالية مؤسسية","معرض","مهرجان","أخرى"],en:["Conference","Corporate","Exhibition","Festival","Other"]};
+var ADTYP={ar:["خدمة","منتج"],en:["Service","Product"]};
+var COLT={ar:["حضور","تصوير"],en:["Attendance","Shooting"]};
+
+var FAQS={h:{ar:[{q:"ما هي منصة وَصـل؟",a:"وَصـل منصة رقمية تجمع منظمي الفعاليات مع الرعاة والمؤثرين وشركات إدارة الفعاليات في مكان واحد."},{q:"كيف أبدأ؟",a:"سجّل حساباً مجانياً، تصفّح المنصة، وابدأ التواصل مع الشركاء المناسبين."},{q:"هل المنصة مجانية؟",a:"الوصول الأساسي مجاني. تأخذ المنصة عمولة بسيطة عند إتمام الاتفاقيات."},{q:"ما أنواع الفعاليات المدعومة؟",a:"جميع الأنواع: مؤسسية، مهرجانات، إطلاق منتجات، ومؤتمرات."}],en:[{q:"What is Wasl?",a:"Wasl connects event organizers with sponsors, influencers, and event management companies."},{q:"How do I get started?",a:"Sign up free, browse, and connect with the right partners."},{q:"Is Wasl free?",a:"Basic access is free. A small commission applies when agreements are finalized."},{q:"What events are supported?",a:"All types: corporate, festivals, product launches, conferences, and more."}]},i:{ar:[{q:"كيف أتواصل مع مؤثر؟",a:"اضغط تواصل في أي بطاقة واختر حضور فعالية أو طلب إعلان."},{q:"هل الأتعاب محددة؟",a:"لا، الأتعاب بالاتفاق المباشر بين الشركة والمؤثر."},{q:"هل يمكن التصفية حسب الفئة؟",a:"نعم، استخدم شريط الفلترة."}],en:[{q:"How do I contact an influencer?",a:"Click Contact and choose Event Attendance or Advertisement Request."},{q:"Are fees fixed?",a:"No. All fees are negotiated directly."},{q:"Can I filter by category?",a:"Yes! Use the filter bar."}]},s:{ar:[{q:"كيف أصبح راعياً؟",a:"اضغط سجّل كراعٍ وقدّم معلومات شركتك."},{q:"ما فئات الرعاية؟",a:"بلاتيني، ذهبي، فضي، وبرونزي."},{q:"هل يمكن الاطلاع على ملف الشركة؟",a:"نعم، اضغط المزيد في أي بطاقة."}],en:[{q:"How do I become a sponsor?",a:"Click 'Register as Sponsor' and submit your details."},{q:"What tiers are available?",a:"Platinum, Gold, Silver, and Bronze."},{q:"Can I see full profiles?",a:"Yes! Click 'More' on any sponsor card."}]},e:{ar:[{q:"كيف أطلب خدمة فعالية؟",a:"اضغط طلب خدمة واملأ النموذج."},{q:"هل يمكن تسجيل شركتي؟",a:"نعم، استخدم نموذج التسجيل في أعلى الصفحة."},{q:"ما المعلومات المطلوبة؟",a:"اسم الفعالية، الموقع، التاريخ، الفئة، والميزانية."}],en:[{q:"How do I request event services?",a:"Click 'Request Service' and fill out the form."},{q:"Can my company register?",a:"Yes! Use the registration form at the top."},{q:"What information is needed?",a:"Event name, location, date, category, and estimated budget."}]}};
+
+var TR={ar:{htt:'وَصـل … يجمع صُنَّاع <span style="color:var(--rd)">الحدث</span>',"htg-t":"منصتك لشركاء الفعاليات","hd":"منصة تجمع شركاء الفعاليات في مكان واحد، لتجربة تخطيط أسهل وأكثر احترافية.","hst":"ابدأ مجاناً","hex":"استكشف الخدمات","s1":"مؤثر","s2":"راعٍ","s3":"شركة فعاليات","svtg":"خدماتنا","svt":"كل ما تحتاجه في مكان واحد","svs":"من الرعاة إلى المؤثرين ومنظمي الفعاليات — تواصل مع الشركاء المناسبين بسهولة.","sv1":"الرعاة","sv2":"إدارة الفعاليات","sv3":"المؤثرون","sv1d":"تواصل مع كبرى العلامات التجارية المستعدة لرعاية فعاليتك وتوسيع وصولك.","sv2d":"اعثر على شركات احترافية لتخطيط وتنفيذ فعاليتك بشكل مثالي.","sv3d":"اكتشف وتعاون مع أبرز المؤثرين في المملكة للترويج لعلامتك التجارية.","sv1b":"اعرف المزيد","sv2b":"اعرف المزيد","sv3b":"اعرف المزيد","prtg-t":"كيف يعمل","prt":"رحلتك نحو فعالية ناجحة","prs":"خطوات بسيطة للتواصل مع الشركاء المناسبين.","p1t":"إنشاء حساب","p1d":"سجّل وأنشئ ملفك في دقائق","p2t":"تصفّح الشركاء","p2d":"استكشف جميع الفئات","p3t":"أرسل الطلبات","p3d":"قدّم طلبات التعاون","p4t":"تواصل واتفق","p4d":"أبرم اتفاقيات الشراكة","p5t":"نجاح الفعالية","p5d":"نفّذ مع أفضل فريق","prtg2-t":"التسعير","pct":"نموذج تسعير شفاف وبسيط","pcs":"تعتمد المنصة على نموذج تسعير بسيط وشفاف يجمع بين العمولات والاشتراكات، لضمان تجربة موثوقة لجميع الأطراف.","pc1t":"إدارة الفعاليات","pc1d":"تأخذ المنصة عمولة 10% من قيمة العقد بين الشركة ومزود الخدمة.","pc1b":"ابدأ الآن","pc2t":"المؤثرون","pc2d":"تأخذ المنصة عمولة 15% من قيمة الاتفاق مع المؤثر.","pc2b":"اكتشف المؤثرين","pc3t":"الرعاة","pc3d":"تأخذ المنصة عمولة 5% من قيمة اتفاقية الرعاية.","pc3b":"استكشف الرعاة","cttg-t":"تواصل معنا","cth":"نحن هنا للمساعدة","ctd":"هل لديك استفسار؟ راسلنا وسنرد عليك في أقرب وقت.","cf1":"الاسم","cf2":"البريد الإلكتروني","cf3":"الاستفسار","cf-btn":"إرسال","hfqtg-t":"الأسئلة الشائعة","hfqh":"الأسئلة الأكثر شيوعاً","n0":"الرئيسية","n1":"المؤثرون","n2":"الرعاة","n3":"الفعاليات","n4":"من نحن","bl":"تسجيل الدخول","bs2":"إنشاء حساب","ih1":"المؤثرون","ihp":"تواصل مع أبرز صنّاع المحتوى في المملكة العربية السعودية.","irh":"سجّل كمؤثر","irp":"اختياري — سجّل معلوماتك وتواصل مع العلامات التجارية","ir1":"الاسم الكامل","ir2":"حسابك","ir3":"القطاع","ir4":"عدد المتابعين","ir5":"المنصات","ir6":"نبذة عنك","irb":"إرسال التسجيل","ifqtg-t":"الأسئلة الشائعة","ifqh":"أسئلة المؤثرين","sh1":"الرعاة","shp":"تشارك مع كبرى العلامات السعودية لتعزيز فعالياتك.","srh":"سجّل كراعٍ","srp":"اختياري — سجّل معلومات شركتك","sr1":"اسم الشركة","sr2":"رقم السجل التجاري","sr3":"الفئة","sr4":"القطاع","sr5":"إرفاق الملف التعريفي (اختياري)","srb":"إرسال التسجيل","sfqtg-t":"الأسئلة الشائعة","sfqh":"أسئلة الرعاة","eh1":"إدارة الفعاليات","ehp":"اعثر على أفضل شركات الفعاليات لحدثك القادم.","erh":"سجّل كشركة فعاليات","erp":"اختياري — انضم كمزود خدمة","er1":"اسم الشركة","er2":"رقم السجل التجاري","er3":"رقم التواصل","er4":"الموقع الإلكتروني","er5":"نبذة عن الشركة","er6":"إرفاق الملف التعريفي (اختياري)","erb":"إرسال التسجيل","efqtg-t":"الأسئلة الشائعة","efqh":"أسئلة الفعاليات","abh1":"من نحن","abhp":"تعرّف على منصة وَصـل ورسالتنا.","ftd":"منصة تجمع شركاء الفعاليات في مكان واحد.","fts":"الخدمات","fs1":"الرعاة","fs2":"إدارة الفعاليات","fs3":"المؤثرون","ftcc":"الشركة","fca":"من نحن","fcc":"تواصل معنا","fta":"الحساب","fal":"تسجيل الدخول","far":"إنشاء حساب","fcp":"© 2026 منصة وَصـل. جميع الحقوق محفوظة.","ftg2":"يجمع صنّاع الحدث معاً","mih":"التواصل مع المؤثر","it1":"حضور فعالية","it2":"طلب إعلان","ie1":"اسم الفعالية","ie2":"موقع الفعالية","ie3":"تاريخ الفعالية","ie4":"الأتعاب المتوقعة (ريال)","ie5":"الأتعاب بالاتفاق بين المؤثر والشركة.","ies":"إرسال الطلب","ia1":"طريقة التواصل","ia2":"نوع الإعلان","ia3":"نوع التعاون","ia4":"التفاصيل","ia5":"الأتعاب بالاتفاق.","ias":"إرسال الطلب","msh":"طلب رعاية","ms1":"اسم الشركة","ms2":"رقم السجل التجاري","ms3":"الفئة","ms4":"سبب الرعاية","ms5":"مرفق (اختياري)","mss":"إرسال الطلب","meh":"طلب خدمة فعالية","me1":"اسم الفعالية","me2":"موقع الفعالية","me3":"وقت وتاريخ الفعالية","me4":"فئة الفعالية","me5":"الميزانية (ريال)","mes":"إرسال الطلب","atl":"تسجيل الدخول","ats2":"إنشاء حساب","ale":"البريد الإلكتروني","alp":"كلمة المرور","alfg":"نسيت كلمة المرور؟","alb":"تسجيل الدخول","asn":"الاسم الكامل","asp":"رقم الهاتف","ase":"البريد الإلكتروني","asd":"تاريخ الميلاد","asw":"كلمة المرور","asb":"إنشاء حساب","affd":"أدخل بريدك وسنرسل رابط إعادة التعيين.","afe":"البريد الإلكتروني","afb":"إرسال رابط الاسترداد","afbk":"← رجوع","bkb":"← رجوع",c:"تواصل",w:"الموقع",rs:"طلب خدمة",mo:"المزيد",ok:"تم إرسال الطلب بنجاح",rg:"تم إرسال التسجيل بنجاح",wc:"مرحباً",wb:"مرحباً مجدداً",inv:"بيانات الدخول غير صحيحة",fl:"يرجى ملء جميع الحقول",pl:"كلمة المرور 8 أحرف على الأقل",ex:"البريد مسجل مسبقاً",rst:"تم إرسال رابط الاسترداد",cs:"تم إرسال رسالتك بنجاح"},
+en:{htt:'Wasl … Brings Event Makers <span style="color:var(--rd)">Together</span>',"htg-t":"Your Event Partner Platform","hd":"A platform that brings together event partners in one place for a more professional event planning experience.","hst":"Start for Free","hex":"Explore Services","s1":"Influencers","s2":"Sponsors","s3":"Event Companies","svtg":"Our Services","svt":"Everything You Need in One Place","svs":"From sponsors to influencers and event organizers — connect with the right partners effortlessly.","sv1":"Sponsors","sv2":"Event Management","sv3":"Influencers","sv1d":"Connect with leading brands ready to sponsor your event and amplify your reach.","sv2d":"Find professional companies to plan and execute your event flawlessly.","sv3d":"Discover top influencers across Saudi Arabia to elevate your brand.","sv1b":"Learn More","sv2b":"Learn More","sv3b":"Learn More","prtg-t":"How It Works","prt":"Your Journey to a Successful Event","prs":"Simple steps to connect with the right partners.","p1t":"Create Account","p1d":"Sign up and set up your profile","p2t":"Browse Partners","p2d":"Explore all categories","p3t":"Send Requests","p3d":"Submit collaboration requests","p4t":"Connect & Agree","p4d":"Finalize partnerships","p5t":"Event Success","p5d":"Execute with the best team","prtg2-t":"Pricing","pct":"Simple & Transparent Pricing","pcs":"Our platform uses a simple and transparent pricing model combining commissions and subscriptions, ensuring a trusted experience for all parties.","pc1t":"Event Management","pc1d":"The platform takes a 10% commission from the contract value.","pc1b":"Get Started","pc2t":"Influencers","pc2d":"The platform takes a 15% commission from the influencer agreement.","pc2b":"Explore Influencers","pc3t":"Sponsors","pc3d":"The platform takes a 5% commission from the sponsorship agreement.","pc3b":"Explore Sponsors","cttg-t":"Contact Us","cth":"We're Here to Help","ctd":"Have a question? Send us a message and we'll get back to you soon.","cf1":"Full Name","cf2":"Email","cf3":"Inquiry","cf-btn":"Send","hfqtg-t":"FAQ","hfqh":"Frequently Asked Questions","n0":"Home","n1":"Influencers","n2":"Sponsors","n3":"Events","n4":"About Us","bl":"Login","bs2":"Sign Up","ih1":"Influencers","ihp":"Connect with top content creators across Saudi Arabia.","irh":"Register as Influencer","irp":"Optional — Submit your info and connect with brands","ir1":"Full Name","ir2":"Your Account","ir3":"Category","ir4":"Follower Count","ir5":"Platforms","ir6":"Bio","irb":"Submit Registration","ifqtg-t":"FAQ","ifqh":"Influencer FAQs","sh1":"Sponsors","shp":"Partner with leading Saudi brands to elevate your events.","srh":"Register as Sponsor","srp":"Optional — Submit your company info","sr1":"Company Name","sr2":"Commercial Reg. #","sr3":"Category","sr4":"Industry","sr5":"Attach Company Profile (optional)","srb":"Submit Registration","sfqtg-t":"FAQ","sfqh":"Sponsor FAQs","eh1":"Event Management","ehp":"Find the best event management companies for your next event.","erh":"Register as Event Company","erp":"Optional — Join as a service provider","er1":"Company Name","er2":"Commercial Reg. #","er3":"Phone Number","er4":"Website","er5":"Company Bio","er6":"Attach Company Profile (optional)","erb":"Submit Registration","efqtg-t":"FAQ","efqh":"Event FAQs","abh1":"About Us","abhp":"Learn more about the Wasl platform.","ftd":"A platform that brings together event partners in one place.","fts":"Services","fs1":"Sponsors","fs2":"Event Management","fs3":"Influencers","ftcc":"Company","fca":"About Us","fcc":"Contact Us","fta":"Account","fal":"Login","far":"Sign Up","fcp":"© 2026 Wasl Platform. All rights reserved.","ftg2":"Bringing Event Makers Together","mih":"Contact Influencer","it1":"Event Attendance","it2":"Advertisement Request","ie1":"Event Name","ie2":"Event Location","ie3":"Event Date","ie4":"Expected Fee (SAR)","ie5":"Fee based on agreement.","ies":"Send Request","ia1":"Preferred Contact","ia2":"Ad Type","ia3":"Collaboration Type","ia4":"Details","ia5":"Fee based on agreement.","ias":"Send Request","msh":"Sponsorship Request","ms1":"Company Name","ms2":"Commercial Reg. #","ms3":"Category","ms4":"Sponsorship Reason","ms5":"Attachment (optional)","mss":"Submit Request","meh":"Request Event Service","me1":"Event Name","me2":"Event Location","me3":"Event Date & Time","me4":"Event Category","me5":"Budget (SAR)","mes":"Submit Request","atl":"Login","ats2":"Sign Up","ale":"Email","alp":"Password","alfg":"Forgot password?","alb":"Login","asn":"Full Name","asp":"Phone Number","ase":"Email","asd":"Date of Birth","asw":"Password","asb":"Create Account","affd":"Enter your email and we'll send a reset link.","afe":"Email","afb":"Send Reset Link","afbk":"← Back","bkb":"← Back",c:"Contact",w:"Website",rs:"Request Service",mo:"More",ok:"Request sent successfully",rg:"Registration submitted",wc:"Welcome",wb:"Welcome back,",inv:"Invalid email or password",fl:"Please fill all fields",pl:"Password must be at least 8 characters",ex:"Email already registered",rst:"Reset link sent",cs:"Message sent successfully"}};
+var L=TR[lng];
+
+function g(id){return document.getElementById(id)}
+function gp(p){prevP=curP;curP=p;document.querySelectorAll('.pg').forEach(function(x){x.classList.remove('on')});var el=g('pg-'+p);if(el)el.classList.add('on');window.scrollTo(0,0);document.querySelectorAll('.nl a,.mob-menu a').forEach(function(a){a.classList.remove('on')});var m={home:['n0','mn0'],inf:['n1','mn1'],sp:['n2','mn2'],ev:['n3','mn3'],abt:['n4','mn4']};if(m[p])m[p].forEach(function(id){var e=g(id);if(e)e.classList.add('on')})}
+function gBack(){gp(prevP==='prof'?'home':prevP)}
+function gSvc(){gp('home');setTimeout(function(){var s=g('svc-sec');if(s)s.scrollIntoView({behavior:'smooth'})},100)}
+function sCt2(){gp('home');setTimeout(function(){var s=g('ct-sec');if(s)s.scrollIntoView({behavior:'smooth'})},100)}
+function oM(t,tb){if(t==='auth')aT(tb||'login');var e=g('m-'+t);if(e){e.classList.add('op');document.body.style.overflow='hidden'}}
+function cM(id){var e=g(id);if(e){e.classList.remove('op');document.body.style.overflow=''}}
+document.querySelectorAll('.mb').forEach(function(b){b.addEventListener('click',function(e){if(e.target===b)cM(b.id)})});
+function iT(t){g('miev').classList.toggle('dn',t!=='ev');g('miad').classList.toggle('dn',t!=='ad');g('it1').classList.toggle('on',t==='ev');g('it2').classList.toggle('on',t==='ad')}
+function aT(t){g('afl').classList.toggle('dn',t!=='login');g('afs').classList.toggle('dn',t!=='signup');g('aff').classList.add('dn');g('atl').classList.toggle('on',t==='login');g('ats2').classList.toggle('on',t==='signup')}
+function sFg(){g('afl').classList.add('dn');g('aff').classList.remove('dn')}
+function tRb(bid,tid){var b=g(bid),t=g(tid);if(!b)return;var o=b.classList.toggle('open');if(t)t.textContent=o?'−':'+'}
+function sF(){document.querySelectorAll('.mb').forEach(function(m){m.classList.remove('op')});document.body.style.overflow='';ts(L.ok)}
+function sCt(){var n=g('cf-n').value.trim(),e=g('cf-e').value.trim(),m=g('cf-m').value.trim();if(!n||!e||!m){ts(L.fl,1);return}ts(L.cs);g('cf-n').value='';g('cf-e').value='';g('cf-m').value=''}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return h.toString(16)}
+function dLg(){var em=g('le').value.trim(),pw=g('lp').value;var u=users.find(function(x){return x.email===em&&x.pass===hash(pw)});if(!u){ts(L.inv,1);return}cM('m-auth');ts(L.wb+' '+u.name+'!');g('bl').textContent=u.name.split(' ')[0];var mb=g('mbl');if(mb)mb.textContent=u.name.split(' ')[0]}
+function dSu(){var nm=g('sn').value.trim(),ph=g('sph').value.trim(),em=g('se').value.trim(),db=g('sd').value,pw=g('sw').value;if(!nm||!ph||!em||!db||!pw){ts(L.fl,1);return}if(pw.length<8){ts(L.pl,1);return}if(users.find(function(u){return u.email===em})){ts(L.ex,1);return}users.push({name:nm,ph:ph,email:em,dob:db,pass:hash(pw)});try{localStorage.setItem('wu',JSON.stringify(users))}catch(e){}cM('m-auth');ts(L.wc+' '+nm+'!');g('bl').textContent=nm.split(' ')[0]}
+function dRs(){var e=g('fge').value.trim();if(!e)return;cM('m-auth');ts(L.rst)}
+function ts(msg,err){var t=g('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');setTimeout(function(){t.className='toast'},3200)}
+function tfq(id){var e=g(id);if(e)e.classList.toggle('op')}
+function bFAQ(eid,items){var el=g(eid);if(!el)return;el.innerHTML=items.map(function(f,i){var uid='q'+eid+i;return '<div class="fi" id="'+uid+'"><div class="fq" onclick="tfq(\''+uid+'\')"><span>'+f.q+'</span><span class="arw">▾</span></div><div class="fa">'+f.a+'</div></div>'}).join('')}
+
+function pSel(){
+  var cs=g('ics');if(cs)cs.innerHTML=IC_FORM[lng].map(function(c){return '<option>'+c+'</option>'}).join('');
+  var pp=g('iplat');if(pp)pp.innerHTML=PLATS.map(function(p){return '<label style="display:flex;align-items:center;gap:4px;font-size:.79rem;font-weight:600;cursor:pointer;padding:4px 9px;border:1.5px solid var(--lg);border-radius:6px;background:var(--bg)"><input type="checkbox" style="width:auto"> '+p+'</label>'}).join('');
+  var st=g('stier');if(st)st.innerHTML=TIERS[lng].map(function(t){return '<option>'+t+'</option>'}).join('');
+  var si=g('sind');if(si)si.innerHTML=SP_FORM[lng].map(function(i){return '<option>'+i+'</option>'}).join('');
+  var ms3=g('ms3s');if(ms3)ms3.innerHTML=TIERS[lng].map(function(t){return '<option>'+t+'</option>'}).join('');
+  var me4=g('me4s');if(me4)me4.innerHTML=EVCATS[lng].map(function(c){return '<option>'+c+'</option>'}).join('');
+  var ia2=g('ia2s');if(ia2)ia2.innerHTML=ADTYP[lng].map(function(c){return '<option>'+c+'</option>'}).join('');
+  var ia3=g('ia3s');if(ia3)ia3.innerHTML=COLT[lng].map(function(c){return '<option>'+c+'</option>'}).join('');
+}
+
+function apT(){
+  L=TR[lng];
+  var skip=['c','w','rs','mo','ok','rg','wc','wb','inv','fl','pl','ex','rst','cs','htt'];
+  for(var k in L){if(skip.indexOf(k)>-1)continue;var el=g(k);if(el)el.textContent=L[k]}
+  var ht=g('htt');if(ht)ht.innerHTML=L.htt;
+  applyDir(lng);
+  g('ltb').textContent=lng==='ar'?'EN':'عربي';
+  var ml=g('mltb');if(ml)ml.textContent=lng==='ar'?'EN':'عربي';
+  var mobMap={mn0:'n0',mn1:'n1',mn2:'n2',mn3:'n3',mn4:'n4'};
+  for(var mk in mobMap){var me=g(mk),se=g(mobMap[mk]);if(me&&se)me.textContent=se.textContent}
+  rAll();
+}
+function tL(){
+  lng=lng==='ar'?'en':'ar';
+  try{localStorage.setItem('wl',lng);}catch(e){}
+  apT();
+}
+function rAll(){pSel();rInf();rSp();rEv();bFAQ('hfaq',FAQS.h[lng]);bFAQ('ifaq',FAQS.i[lng]);bFAQ('sfaq',FAQS.s[lng]);bFAQ('efaq',FAQS.e[lng]);rAbout()}
+
+function catM(i,k){if(k==="All")return true;var gr={"Tech":["التقنية","Tech"],"Entertainment":["الترفيه","Entertainment"],"Music & Arts":["الفن والموسيقى","Music & Arts"],"Lifestyle":["اللايف ستايل","Lifestyle"],"Beauty":["الجمال","Beauty"],"Medical":["الطب والصحة","Medical"],"Travel":["السفر","Travel"],"Business":["الأعمال","Business"],"Gaming":["الألعاب","Gaming"],"Podcasts":["البودكاست","Podcasts"],"Sports":["الرياضة","Sports"],"Self Development":["الكتب والفكر","التطوير الذاتي","Self Development"],"Food":["الطبخ والطعام","الطبخ","Food"],"Photography":["التصوير","Photography"],"Law":["القانون","Law"]};var g2=gr[k]||[];return g2.indexOf(i.c)>-1||g2.indexOf(i.ce)>-1}
+
+function rInf(){
+  var fb=g('ifb'),gr=g('igd');if(!fb||!gr)return;
+  fb.innerHTML=IC_KEY.map(function(k,i){return '<button class="'+(k===curIF?'on':'')+'" onclick="fInf(\''+k+'\')">'+IC[lng][i]+'</button>'}).join('');
+  var fl=INF.filter(function(i){return catM(i,curIF)});
+  gr.innerHTML=fl.map(function(i){
+    var nm=lng==='ar'?i.n:i.en;var ct=lng==='ar'?i.c:i.ce;var ds=lng==='ar'?i.d:i.de;
+    var hd=i.h?'<div style="font-size:.68rem;color:var(--bl);margin-bottom:7px">'+i.h+'</div>':'';
+    return '<div class="card"><div class="av">'+nm[0]+'</div><div class="cn">'+nm+'</div><div class="cc">'+ct+'</div>'+hd+'<div class="cd">'+ds+'</div><div class="pls">'+i.p.map(function(p){return '<span class="pl">'+p+'</span>'}).join('')+'</div><button class="btn brd" style="font-size:.76rem;padding:5px 13px" onclick="oM(\'inf\')">'+L.c+'</button></div>';
+  }).join('');
+  if(!fl.length)gr.innerHTML='<p style="color:var(--gr);padding:18px">'+(lng==='ar'?'لا يوجد مؤثرون في هذه الفئة':'No influencers in this category')+'</p>';
+}
+function fInf(k){curIF=k;rInf()}
+
+function rSp(){
+  var fb=g('sfb'),cnt=g('spc');if(!fb||!cnt)return;
+  var lbs=lng==='ar'?SP_AR:SP_EN;
+  fb.innerHTML=SP_KEY.map(function(k,i){return '<button class="'+(k===curSF?'on':'')+'" onclick="fSp(\''+k+'\')">'+lbs[i]+'</button>'}).join('');
+  var sd=SPS[lng];var html='';
+  for(var cat in sd){
+    var d=sd[cat];
+    var items=curSF==='All'?d.items:d.items.filter(function(s){return s.ik===curSF});
+    if(!items.length)continue;
+    var ti=['platinum','gold','silver','bronze'].indexOf(d.t);
+    var tl=lng==='ar'?TIERS.ar[ti]:TIERS.en[ti];
+    html+='<div class="spc"><div class="spch"><span class="tier '+d.t+'">'+tl+'</span><span class="acn">'+cat+'</span></div><div class="g4">'+items.map(function(s){
+      var nm=lng==='ar'?s.n:(s.en||s.n);var ds=lng==='ar'?s.d:s.de;
+      return '<div class="card"><div class="av asq">'+nm[0]+'</div><div class="cn">'+nm+'</div><div style="font-size:.7rem;color:var(--gr);margin-bottom:6px">'+s.ind+'</div><div class="cd">'+ds+'</div><div class="acts"><button class="btn bp" style="font-size:.75rem;padding:5px 12px" onclick="oM(\'sp\')">'+L.c+'</button><button class="btn bgh" style="font-size:.75rem;padding:5px 12px" onclick="shSp(\''+s.n.replace(/'/g,"\\'")+'\')">'+L.mo+'</button></div></div>';
+    }).join('')+'</div></div>';
+  }
+  cnt.innerHTML=html;
+}
+function fSp(k){curSF=k;rSp()}
+
+function rEv(){
+  var gr=g('evg');if(!gr)return;
+  var list=EVC[lng];
+  gr.innerHTML=list.map(function(c){
+    var cu=c.url.replace('http://','').replace('https://','');
+    return '<div class="card"><div class="av asq" style="font-size:.72rem">'+c.n.substring(0,3)+'</div><div class="cn">'+c.n+'</div><div class="evurl">'+cu+'</div><div class="cd">'+c.d+'</div><div class="acts"><a href="'+c.url+'" target="_blank" class="btn bs" style="font-size:.75rem;padding:5px 12px">'+L.w+'</a><button class="btn brd" style="font-size:.75rem;padding:5px 12px" onclick="oM(\'ev\')">'+L.rs+'</button><button class="btn bgh" style="font-size:.75rem;padding:5px 12px" onclick="shEv(\''+c.n.replace(/'/g,"\\'")+'\',\''+c.url+'\')">'+L.mo+'</button></div></div>';
+  }).join('');
+}
+
+function shSp(name){
+  var sp=null,sd=SPS[lng],cats=Object.keys(sd);
+  for(var i=0;i<cats.length;i++){var f=sd[cats[i]].items.find(function(s){return s.n===name||(s.en&&s.en===name)});if(f){sp=f;break}}
+  if(!sp)return;prevP=curP;g('bkb').textContent=L['bkb'];
+  var nm=lng==='ar'?sp.n:(sp.en||sp.n);var ds=lng==='ar'?sp.d:sp.de;
+  var ol=lng==='ar'?'نظرة عامة':'Overview';var tl=lng==='ar'?'أنواع الرعاية':'Sponsorship Types';
+  var types=lng==='ar'?['هوية الفعالية','إعلام رقمي','تفعيل المنتج','حملات تسويقية']:['Event Branding','Media Placement','Product Activation','Marketing Campaigns'];
+  var rb=lng==='ar'?'إرسال طلب رعاية':'Submit Sponsorship Request';
+  g('prfb').innerHTML='<div class="prfh"><div class="prflg">'+nm[0]+'</div><div class="prfi"><h2>'+nm+'</h2><p>'+sp.ind+'</p></div></div><div class="prfs"><h3>'+ol+'</h3><p>'+ds+'</p></div><div class="prfs"><h3>'+tl+'</h3><div class="tl">'+types.map(function(t){return '<span class="htg2">'+t+'</span>'}).join('')+'</div></div><div style="margin-top:20px"><button class="btn bp" onclick="oM(\'sp\')">'+rb+'</button></div>';
+  gp('prof');
+}
+
+function shEv(name,url){
+  var list=EVC[lng];var co=list.find(function(c){return c.n===name});if(!co)return;prevP=curP;g('bkb').textContent=L['bkb'];
+  var ol=lng==='ar'?'نظرة عامة':'Overview';var sl=lng==='ar'?'الخدمات المقدمة':'Services Offered';
+  var svcs=lng==='ar'?['تخطيط الفعاليات','الإنتاج','اللوجستيات','التصميم الإبداعي','إدارة الموردين']:['Event Planning','Production','Logistics','Creative Design','Vendor Management'];
+  var cu=url.replace('http://','').replace('https://','');
+  g('prfb').innerHTML='<div class="prfh"><div class="prflg" style="font-size:.82rem">'+co.n.substring(0,3)+'</div><div class="prfi"><h2>'+co.n+'</h2><p><a href="'+url+'" target="_blank" style="color:var(--bl)">'+cu+'</a></p></div></div><div class="prfs"><h3>'+ol+'</h3><p>'+co.d+'</p></div><div class="prfs"><h3>'+sl+'</h3><div class="tl">'+svcs.map(function(s){return '<span class="htg2">'+s+'</span>'}).join('')+'</div></div><div style="margin-top:20px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn brd" onclick="oM(\'ev\')">'+L.rs+'</button><a href="'+url+'" target="_blank" class="btn bs">'+L.w+'</a></div>';
+  gp('prof');
+}
+
+function rAbout(){
+  var el=g('abcnt');if(!el)return;
+  if(lng==='ar'){
+    el.innerHTML='<div class="abi"><div style="position:relative;z-index:1"><div style="font-size:.72rem;font-weight:700;opacity:.45;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">عن المنصة</div><h2>وَصـل — منصة رقمية مصممة لتبسيط تخطيط الفعاليات</h2><p style="margin-top:12px">وَصـل منصة رقمية مصممة لتبسيط تخطيط الفعاليات وبناء الشراكات، من خلال جمع الشركات والرعاة ووكالات إدارة الفعاليات في مكان واحد.</p><p style="margin-top:9px">من خلال وَصـل، يمكن للشركات تلقي عروض متعددة لفعالياتها، والتواصل مع الرعاة، واختيار المؤثرين المناسبين.</p></div></div>'
+    +'<div class="vmg"><div class="vmc vis"><h3 style="color:var(--bl)">الرؤية</h3><p>أن نكون المنصة الرائدة في ربط قطاع الفعاليات وتبسيط بناء الشراكات على مستوى المنطقة.</p></div><div class="vmc mis"><h3 style="color:var(--rd)">الرسالة</h3><p>تمكين الشركات من تنظيم فعاليات ناجحة من خلال حلول ذكية وسريعة وموثوقة.</p></div></div>'
+    +'<h3 style="font-size:.95rem;font-weight:900;margin-bottom:16px">قيمنا</h3><div class="vag"><div class="va"><div class="van">الموثوقية</div><div class="vab" style="background:var(--bl)"></div></div><div class="va"><div class="van">الكفاءة</div><div class="vab" style="background:var(--rd)"></div></div><div class="va"><div class="van">الشفافية</div><div class="vab" style="background:var(--bl)"></div></div><div class="va"><div class="van">الابتكار</div><div class="vab" style="background:var(--rd)"></div></div></div>';
+  } else {
+    el.innerHTML='<div class="abi"><div style="position:relative;z-index:1"><div style="font-size:.72rem;font-weight:700;opacity:.45;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">About the Platform</div><h2>Wasl — A Digital Platform to Simplify Event Planning</h2><p style="margin-top:12px">Wasl is a digital platform designed to simplify event planning and partnership building by bringing companies, sponsors, and event management agencies together in one place.</p><p style="margin-top:9px">Through Wasl, companies can receive multiple proposals, connect with sponsors, and select the right influencers — all through a seamless and professional experience.</p></div></div>'
+    +'<div class="vmg"><div class="vmc vis"><h3 style="color:var(--bl)">Vision</h3><p>To become the leading platform in connecting the events industry and simplifying partnership building across the region.</p></div><div class="vmc mis"><h3 style="color:var(--rd)">Mission</h3><p>Empower companies to create successful events through smart, fast, and reliable solutions.</p></div></div>'
+    +'<h3 style="font-size:.95rem;font-weight:900;margin-bottom:16px">Our Values</h3><div class="vag"><div class="va"><div class="van">Reliability</div><div class="vab" style="background:var(--bl)"></div></div><div class="va"><div class="van">Efficiency</div><div class="vab" style="background:var(--rd)"></div></div><div class="va"><div class="van">Transparency</div><div class="vab" style="background:var(--bl)"></div></div><div class="va"><div class="van">Innovation</div><div class="vab" style="background:var(--rd)"></div></div></div>';
+  }
+}
+
+/* ── Initialize everything ── */
+apT(); /* This applies text + direction + renders all content at once */
+</script>
